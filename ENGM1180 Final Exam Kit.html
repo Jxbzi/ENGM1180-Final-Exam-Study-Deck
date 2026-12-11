@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGR1180 Final exam kit</title>
+<meta name="claude:search" content="An interactive exam preparation kit for a first-year engineering linear algebra course. It has teaching slides, first-principles topic guides, flip flashcards, a formula cheat sheet, multiple-choice and worked practice problems, and a fully solved mock exam paper. Explanations can be read aloud with browser speech. It looks like a crisp engineering datasheet with a cobalt title strip.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE: a calm engineering datasheet you revise from, precise and quiet
+   IDEA: a lab datasheet binder: cobalt title strip, ruled panels, exact figures
+   PICTURE: the working study tool itself (slide stage, cards, worked steps) sits at the top
+   COLOUR and TYPE: cobalt #1240e0 strip, white/ink, pale #eef2ff zones; Space Grotesk 600 + Inter
+   LAYOUT: strip, tab row, one wide panel per view, sticky narrator bar at the foot */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0d1020,#e8ebf7);--mut:light-dark(#4a5170,#a3abc9);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d5dcf3,#262f52);--co:light-dark(#1240e0,#6f8cff);--strip:#1240e0;--ok:light-dark(#0b7a43,#4fd18b);--bad:light-dark(#b42318,#ff8a80);--warn:light-dark(#8a5a00,#f1c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,h4,.sg{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance}
+button,select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+button.pri{background:var(--co);border-color:var(--co);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}pre{overflow-x:auto}code{overflow-wrap:anywhere}
+.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.strip{background:var(--strip);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;padding-block:22px 18px}
+.strip h1{font-size:clamp(28px,4vw,44px);margin:0 0 6px}
+.strip p{margin:0;color:#d8e0ff;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+nav.tabs{border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:5}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current=page]{color:var(--co);border-color:var(--co)}
+@media(min-width:900px){nav.tabs{position:sticky;top:0}}
+@media(max-width:700px){.strip .wrap{grid-template-columns:1fr}.facts{justify-content:flex-start}}
+</style>
+<header class="strip"><div class="wrap">
+ <div><h1>ENGR1180 Final exam kit</h1><p>Mathematics for Engineers I · every tested topic from Lectures 1–16, 19 (slides 42+), 20 and 21, taught from first principles.</p></div>
+ <div class="facts"><span>2 hours</span><span>Closed book</span><span>Scientific calculator</span><span>Q1–Q3 · Parts A, B, C</span></div>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
+ <a href="#slides">Slides</a><a href="#guides">Topic guides</a><a href="#cards">Flashcards</a><a href="#cheat">Cheat sheet</a><a href="#practice">Practice tests</a><a href="#paper">Past paper walkthrough</a>
+</div></nav>
+
+<style>
+main{padding-block:24px 40px}
+.vh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.vh h2{font-size:clamp(24px,3vw,32px);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chips button{flex:none;min-height:38px;font-size:14px;border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--co);color:#fff;border-color:var(--co)}
+.note{background:var(--zone);border-left:4px solid var(--co);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 16px}
+.muted{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--zone);color:var(--co);font-weight:600;white-space:nowrap}
+.tag.q{background:light-dark(#e6f6ec,#12301f);color:var(--ok)}
+</style>
+<main class="wrap" id="app" aria-live="polite"><p class="muted">Loading the kit…</p></main>
+
+<style>
+.say{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--zone);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom))}
+.say .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.say .st{flex:1 1 200px;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.say select{max-width:210px}
+.say label{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.say{padding-block:6px}.say .in{gap:6px}.say button,.say select{padding:0 9px}.say label{display:none}.say select#sVoice{max-width:118px}.say .st{flex-basis:100%;font-size:12px}body{padding-bottom:118px}}
+</style>
+<div class="say" role="region" aria-label="Narrator">
+ <div class="in">
+  <button id="sPlay" class="pri" title="Read the current view aloud">Listen</button>
+  <button id="sPause">Pause</button>
+  <button id="sStop">Stop</button>
+  <label for="sRate">Speed</label>
+  <select id="sRate"><option>0.8</option><option>0.9</option><option selected>1</option><option>1.15</option><option>1.3</option><option>1.5</option></select>
+  <select id="sVoice" aria-label="Voice"></select>
+  <span class="st" id="sState">Narrator ready.</span>
+ </div>
+</div>
+
+<style>
+/* view styles */
+.stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--zone);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,48px);min-height:min(62vh,460px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.slide::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--co)}
+.slide .k{color:var(--co);font-weight:600;font-size:14px}
+.slide h3{font-size:clamp(28px,4vw,46px);margin:10px 0 22px}
+.slide ul{margin:0;padding-left:1.2em;font-size:clamp(17px,2vw,22px);display:grid;gap:14px}
+.slide .pg{margin-top:auto;padding-top:18px;color:var(--mut);font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.guide{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;max-width:860px}
+.guide section{border-top:1px solid var(--line);padding-top:6px}
+.guide h4{font-size:21px;margin:14px 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.guide h4 button{min-height:36px;font-size:13px;font-family:Inter,sans-serif;font-weight:500}
+.ex,.trap,.quick{border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.ex{background:var(--zone);border:1px solid var(--line)}
+.trap{background:light-dark(#fff4f2,#2a1416);border:1px solid light-dark(#f3c3bd,#5a2a2e)}
+.quick{background:light-dark(#eefaf2,#10261a);border:1px solid light-dark(#b9e5c9,#24563a)}
+.gnav{display:flex;justify-content:space-between;gap:8px;margin-top:22px;flex-wrap:wrap}
+</style>
+<style>
+.fc{perspective:1400px;max-width:720px;margin:0 auto}
+.fc .inner{position:relative;height:300px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.f .inner{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);overflow:auto;font-size:20px}
+.fc .front{background:var(--zone)}
+.fc .back{background:var(--bg);border:2px solid var(--co);transform:rotateY(180deg)}
+.fc .lab{position:absolute;top:12px;left:16px;font-size:13px;color:var(--mut)}
+.bar{height:8px;background:var(--zone);border-radius:9px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--ok)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.cheat article{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cheat h3{margin:0;padding:12px 16px;background:var(--zone);font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cheat h3 button{min-height:34px;font-size:13px}
+.cheat table{width:100%;border-collapse:collapse;font-size:15px}
+.cheat td{padding:8px 16px;border-top:1px solid var(--line);vertical-align:top}
+.cheat td:first-child{color:var(--mut);width:36%}
+</style>
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.q .h{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left;padding:8px 14px;display:flex;gap:10px;align-items:center}
+.opts button.ok{border-color:var(--ok);background:light-dark(#eefaf2,#10261a)}
+.opts button.no{border-color:var(--bad);background:light-dark(#fff4f2,#2a1416)}
+.fb{margin-top:10px;font-size:15px}
+.steps{margin:10px 0 0;padding-left:1.3em;display:grid;gap:8px}
+.steps li{padding:8px 12px;background:var(--zone);border-radius:8px;overflow-x:auto}
+.sub{display:flex;gap:6px;margin-bottom:14px}
+.sub button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pq{border:1px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden}
+.pq>h3{margin:0;padding:14px 18px;background:var(--co);color:#fff;font-size:22px}
+.pq>h3 small{display:block;font:500 14px Inter,sans-serif;color:#d8e0ff;margin-top:4px}
+.part{padding:16px 18px;border-top:1px solid var(--line)}
+.part .ph{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.part .ph b{font-family:"Space Grotesk",sans-serif;font-size:19px}
+.timer{font-family:"Space Grotesk",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+</style>
+
+<script>
+/* ---- topics.js ---- */
+/* ENGR1180 exam deck: topic guides, slides, flashcards */
+const R = String.raw;
+const TOPICS = [
+{
+ id:"t1", n:1, title:"Vectors, lines & planes", lec:"Lectures 1–2",
+ guide: R`
+<h4>The mental model</h4>
+<p>A vector is an arrow that carries exactly two pieces of information: a <b>direction</b> and a <b>magnitude</b> (length). It has no fixed starting point, so you can slide it anywhere. In numbers we store it as a column of components, for example $\mathbf v=\begin{bmatrix}4\\3\end{bmatrix}$: "4 right, 3 up". $\mathbb R^n$ is the set of all vectors with $n$ components.</p>
+<h4>Building blocks</h4>
+<ul>
+<li><b>Vector between two points:</b> $\overrightarrow{AB}=B-A$ (head minus tail). From $A=(1,4)$ to $B=(6,2)$: $\overrightarrow{AB}=(5,-2)$.</li>
+<li><b>Addition</b> (head-to-tail): add component by component. Geometrically $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$.</li>
+<li><b>Scalar multiplication</b> $a\mathbf v$: if $a>0$ same direction, if $a<0$ opposite direction; length becomes $|a|\,\|\mathbf v\|$.</li>
+<li><b>Norm (length):</b> $\|\mathbf v\|=\sqrt{v_1^2+\dots+v_n^2}$. E.g. $\|(4,3)\|=5$. A <b>unit vector</b> is $\mathbf v/\|\mathbf v\|$. The zero vector has length 0 and no direction.</li>
+</ul>
+<h4>The dot product: a number that measures "alignment"</h4>
+<p>$$\mathbf x\cdot\mathbf y=x_1y_1+\dots+x_ny_n=\|\mathbf x\|\,\|\mathbf y\|\cos\alpha$$
+So $\cos\alpha=\dfrac{\mathbf x\cdot\mathbf y}{\|\mathbf x\|\|\mathbf y\|}$. Special cases: $\mathbf v\cdot\mathbf v=\|\mathbf v\|^2$, and for non-zero vectors <b>$\mathbf v\cdot\mathbf w=0 \iff$ they are orthogonal</b> (perpendicular, $\alpha=\tfrac12\pi$).</p>
+<h4>The cross product (only in $\mathbb R^3$): a vector perpendicular to both</h4>
+<p>$$\mathbf u\times\mathbf v=\begin{bmatrix}u_2v_3-u_3v_2\\u_3v_1-u_1v_3\\u_1v_2-u_2v_1\end{bmatrix}$$
+Dot product gives a scalar; cross product gives a vector. $\|\mathbf u\times\mathbf v\|=\|\mathbf u\|\|\mathbf v\|\sin\alpha$ = <b>area of the parallelogram</b> spanned by $\mathbf u,\mathbf v$; the triangle is half of that.</p>
+<h4>Lines and planes</h4>
+<ul>
+<li><b>Parametric line</b> (any $\mathbb R^n$): point $P$ plus a direction $\mathbf u$: $\mathbf x=\mathbf p+t\mathbf u,\ t\in\mathbb R$. Through two points $A,B$: use $\mathbf u=\overrightarrow{AB}$.</li>
+<li><b>Normal form of a line in $\mathbb R^2$:</b> $X$ is on the line exactly when $\mathbf n\cdot\overrightarrow{PX}=0$, giving $n_1x_1+n_2x_2=c$ with $c=\mathbf n\cdot P$.</li>
+<li><b>Plane in $\mathbb R^3$:</b> normal $\mathbf n$, point $P$: $n_1x_1+n_2x_2+n_3x_3=c$, $c=n_1p_1+n_2p_2+n_3p_3$. The coefficients ARE the normal vector, so you can read $\mathbf n$ straight off an equation.</li>
+<li>Plane through three points $P,Q,R$: $\mathbf n=\overrightarrow{PQ}\times\overrightarrow{PR}$.</li>
+<li>In $\mathbb R^k$, $n_1x_1+\dots+n_kx_k=c$ is a <b>hyperplane</b> orthogonal to $\mathbf n$.</li>
+</ul>
+<div class="ex"><b>Worked example 1: angle.</b> $\mathbf v=(1,0,1)$, $\mathbf w=(0,1,1)$. $\mathbf v\cdot\mathbf w=0+0+1=1$, $\|\mathbf v\|=\|\mathbf w\|=\sqrt2$. $\cos\alpha=\frac{1}{2}$ so $\alpha=60^\circ=\frac{\pi}{3}$.</div>
+<div class="ex"><b>Worked example 2: plane through 3 points.</b> $P=(1,0,0),Q=(0,1,0),R=(0,0,1)$. $\overrightarrow{PQ}=(-1,1,0)$, $\overrightarrow{PR}=(-1,0,1)$. Cross product: $(1\cdot1-0\cdot0,\ 0\cdot(-1)-(-1)\cdot1,\ (-1)\cdot0-1\cdot(-1))=(1,1,1)$. $c=\mathbf n\cdot P=1$. Plane: $x_1+x_2+x_3=1$. Triangle area $=\tfrac12\|(1,1,1)\|=\tfrac{\sqrt3}{2}$.</div>
+<div class="ex"><b>Worked example 3: line.</b> Through $A=(1,2,3)$ and $B=(4,0,5)$: $\mathbf u=(3,-2,2)$, so $\mathbf x=(1,2,3)+t(3,-2,2)$.</div>
+<div class="trap"><b>Traps.</b> $\overrightarrow{AB}=B-A$, not $A-B$. The cross product is not commutative: $\mathbf v\times\mathbf u=-(\mathbf u\times\mathbf v)$. Check your normal by dotting it with both direction vectors: you must get 0.</div>
+<div class="quick"><b>Write-down marks:</b> norm, dot product, "are they orthogonal?", reading a normal vector off a plane equation, plane equation from point + normal.</div>`,
+ slides:[
+  {t:"Vectors: direction + magnitude", b:[R`Arrow with no fixed start; components in $\mathbb R^n$`,R`$\overrightarrow{AB}=B-A$, $\ \|\mathbf v\|=\sqrt{v_1^2+\dots+v_n^2}$`,R`$a\mathbf v$: same direction if $a>0$, flipped if $a<0$, length $|a|\|\mathbf v\|$`]},
+  {t:"Dot vs cross product", b:[R`$\mathbf x\cdot\mathbf y=\sum x_iy_i=\|\mathbf x\|\|\mathbf y\|\cos\alpha$ (a scalar)`,R`Dot product $0\iff$ orthogonal`,R`$\mathbf u\times\mathbf v$ is a vector perpendicular to both; its length is the parallelogram area`]},
+  {t:"Lines and planes", b:[R`Line: $\mathbf x=\mathbf p+t\mathbf u$`,R`Plane: $n_1x_1+n_2x_2+n_3x_3=\mathbf n\cdot P$`,R`3 points: $\mathbf n=\overrightarrow{PQ}\times\overrightarrow{PR}$`]}
+ ],
+ cards:[
+  [R`What two pieces of information define a vector?`,R`Its direction and its magnitude (length). It has no fixed starting point.`],
+  [R`Formula for $\|\mathbf v\|$ in $\mathbb R^n$`,R`$\sqrt{v_1^2+v_2^2+\dots+v_n^2}$`],
+  [R`How do you get $\overrightarrow{AB}$ from points $A$ and $B$?`,R`$B-A$ (head minus tail).`],
+  [R`Dot product formula linking angle`,R`$\mathbf v\cdot\mathbf w=\|\mathbf v\|\|\mathbf w\|\cos\alpha$`],
+  [R`Test for orthogonality`,R`Non-zero $\mathbf v,\mathbf w$ are orthogonal exactly when $\mathbf v\cdot\mathbf w=0$.`],
+  [R`What does $\|\mathbf u\times\mathbf v\|$ measure?`,R`The area of the parallelogram spanned by $\mathbf u$ and $\mathbf v$ (half of it is the triangle area).`],
+  [R`Normal vector of the plane $2x_1-x_2+5x_3=7$?`,R`$\mathbf n=(2,-1,5)$: read off the coefficients.`],
+  [R`Plane through $P$ with normal $\mathbf n$`,R`$n_1x_1+n_2x_2+n_3x_3=c$ where $c=\mathbf n\cdot P$.`]
+ ]
+},
+{
+ id:"t2", n:2, title:"Linear systems & row reduction", lec:"Lectures 3–5",
+ guide: R`
+<h4>Four ways to write the same problem</h4>
+<p>A linear equation has variables only to the first power, with constant coefficients: $a_1x_1+\dots+a_nx_n=b$. A system can be written as:</p>
+<ul><li>a <b>system of equations</b>;</li><li>a <b>vector equation</b> $x_1\mathbf a_1+\dots+x_k\mathbf a_k=\mathbf b$;</li><li>a <b>matrix equation</b> $A\mathbf x=\mathbf b$;</li><li>an <b>augmented matrix</b> $[A\,|\,\mathbf b]$.</li></ul>
+<p>The key definition: for an $n\times k$ matrix $A$ with columns $\mathbf a_1,\dots,\mathbf a_k$, $A\mathbf x=x_1\mathbf a_1+\dots+x_k\mathbf a_k$, a linear combination of the columns. It is only defined when $\mathbf x$ has as many entries as $A$ has columns.</p>
+<h4>Elementary row operations (EROs)</h4>
+<p>These never change the solution set: (1) swap two rows, (2) multiply a row by a <b>non-zero</b> constant, (3) add a multiple of one row to another.</p>
+<h4>Echelon forms</h4>
+<ul><li><b>Echelon form:</b> each row's pivot (first non-zero entry) is to the right of the pivot above it, and zero rows are at the bottom.</li>
+<li><b>Reduced echelon form (RREF):</b> also every pivot is 1, with zeros above and below it. RREF is unique.</li></ul>
+<p><b>Row reduction (Gaussian elimination):</b> order rows → make zeros under the first pivot → order rows → make zeros under the next pivot → … then (for RREF) scale pivots to 1 and clear upwards.</p>
+<h4>Reading off the number of solutions</h4>
+<ul><li>A row $[0\ 0\ \cdots\ 0\,|\,c]$ with $c\neq0$ → <b>inconsistent, no solutions</b>.</li>
+<li>Consistent and every variable column has a pivot → <b>exactly one solution</b>.</li>
+<li>Consistent with a pivotless column → that variable is <b>free</b> → <b>infinitely many solutions</b>.</li></ul>
+<p>So a system always has 0, 1 or infinitely many solutions. A homogeneous system $A\mathbf x=\mathbf 0$ is always consistent (it has $\mathbf x=\mathbf 0$).</p>
+<div class="ex"><b>Worked example (from Lecture 5).</b> $x_1+3x_2-2x_3=1,\ 2x_1+6x_2-2x_3=5$.
+$$\left[\begin{array}{ccc|c}1&3&-2&1\\2&6&-2&5\end{array}\right]\xrightarrow{R_2-2R_1}\left[\begin{array}{ccc|c}1&3&-2&1\\0&0&2&3\end{array}\right]$$
+Pivots in columns 1 and 3, so $x_2$ is free: $x_2=s$. Then $x_3=\tfrac32$ and $x_1=1-3s+2(\tfrac32)=4-3s$.
+$$\mathbf x=\begin{bmatrix}4\\0\\3/2\end{bmatrix}+s\begin{bmatrix}-3\\1\\0\end{bmatrix},\quad s\in\mathbb R$$
+This is the <b>parametric vector form</b>: a particular solution plus multiples of a direction (a line of solutions).</div>
+<div class="trap"><b>Traps.</b> Never multiply a row by 0. When you do $R_2-2R_1$, change only $R_2$. Do every column of the row, including the augmented column. Free variables are the pivotless <i>variable</i> columns, never the augmented column.</div>
+<div class="quick"><b>Write-down marks:</b> "how many solutions?" from an echelon form; which variables are free; "a consistent system with more unknowns than equations has infinitely many solutions".</div>`,
+ slides:[
+  {t:"One system, four notations", b:[R`Equations ↔ vector equation ↔ $A\mathbf x=\mathbf b$ ↔ $[A|\mathbf b]$`,R`$A\mathbf x=x_1\mathbf a_1+\dots+x_k\mathbf a_k$`,R`EROs: swap, scale by non-zero $k$, add multiple of a row`]},
+  {t:"Reading solutions from echelon form", b:[R`$[0\cdots0\,|\,c\neq0]$ → no solution`,R`Pivot in every variable column → unique`,R`Pivotless column → free variable → infinitely many`]}
+ ],
+ cards:[
+  [R`Define $A\mathbf x$`,R`$x_1\mathbf a_1+\dots+x_k\mathbf a_k$: a linear combination of the columns of $A$ with the entries of $\mathbf x$ as weights.`],
+  [R`The three elementary row operations`,R`Swap two rows; multiply a row by a non-zero constant; add a multiple of one row to another.`],
+  [R`Echelon form conditions`,R`Each pivot is right of the pivot above; all-zero rows at the bottom.`],
+  [R`Extra conditions for reduced echelon form`,R`Every pivot equals 1 and is the only non-zero entry in its column.`],
+  [R`Sign of an inconsistent system in echelon form`,R`A row $[0\ \cdots\ 0\,|\,c]$ with $c\neq 0$.`],
+  [R`Which variables are free?`,R`Those whose columns have no pivot (in a consistent system).`],
+  [R`Possible numbers of solutions of a linear system`,R`0, exactly 1, or infinitely many.`],
+  [R`Is $A\mathbf x=\mathbf 0$ ever inconsistent?`,R`Never: $\mathbf x=\mathbf 0$ (the trivial solution) always works.`]
+ ]
+},
+{
+ id:"t3", n:3, title:"Span, basis & dimension", lec:"Lectures 6–8",
+ guide: R`
+<h4>Linear combinations and span</h4>
+<p>A <b>linear combination</b> of $\mathbf v_1,\dots,\mathbf v_k$ is $c_1\mathbf v_1+\dots+c_k\mathbf v_k$. The <b>span</b> is the set of all of them. Lecture 7's point is that these three questions are the same:</p>
+<ol><li>Is $\mathbf b\in\operatorname{Span}\{\mathbf v_1,\mathbf v_2\}$?</li><li>Is $\mathbf b$ a linear combination of $\mathbf v_1,\mathbf v_2$?</li><li>Do $c_1,c_2$ exist with $c_1\mathbf v_1+c_2\mathbf v_2=\mathbf b$?</li></ol>
+<p>All three are answered by: <b>is $[\mathbf v_1\ \mathbf v_2\,|\,\mathbf b]$ consistent?</b></p>
+<h4>Linear independence</h4>
+<p>$\{\mathbf v_1,\dots,\mathbf v_k\}$ is <b>linearly dependent</b> if one vector is a combination of the others, equivalently if $c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$ has a solution with not all $c_i=0$. Otherwise it is <b>independent</b> (only the trivial solution).</p>
+<p><b>Test:</b> put the vectors as columns and row reduce. A pivot in every column means independent.</p>
+<p><b>Instant answers:</b> a set containing $\mathbf 0$ is dependent; two vectors are dependent exactly when one is a multiple of the other; more vectors than entries ($k>n$ in $\mathbb R^n$) means automatically dependent.</p>
+<h4>A pivot in every row</h4>
+<p>For an $m\times n$ matrix $A$ these are equivalent: $A$ has a pivot in every row ⇔ $A\mathbf x=\mathbf b$ is consistent for every $\mathbf b\in\mathbb R^m$ ⇔ the columns of $A$ span $\mathbb R^m$.</p>
+<h4>Subspaces, basis, dimension</h4>
+<ul><li>A <b>linear subspace</b> $H$ contains $\mathbf 0$ and is closed under addition and scalar multiplication. (A line not through the origin is not a subspace.)</li>
+<li>A <b>basis</b> is a linearly independent set that spans $H$: the smallest spanning set.</li>
+<li>Every basis of $H$ has the same size, the <b>dimension</b> $\dim H$. With $\dim H=k$: at most $k$ independent vectors fit in $H$, you need at least $k$ to span $H$, and $k$ coordinates describe each vector.</li></ul>
+<h4>Column space, null space, rank, nullity</h4>
+<ul><li>$\operatorname{Col}(A)$ = span of the columns. <b>Basis: the pivot columns of the original $A$.</b></li>
+<li>$\operatorname{Nul}(A)$ = all solutions of $A\mathbf x=\mathbf 0$. Basis: the vectors in the parametric solution.</li>
+<li>$\operatorname{rank}(A)=\dim\operatorname{Col}(A)$ = number of pivots. $\operatorname{nullity}(A)=\dim\operatorname{Nul}(A)$ = number of free variables.</li>
+<li><b>Rank theorem:</b> $\operatorname{rank}(A)+\operatorname{nullity}(A)=$ number of columns.</li>
+<li>For a consistent system: rank is the "effective number of equations", nullity is the number of free variables.</li></ul>
+<div class="ex"><b>Worked example.</b> $A=\begin{bmatrix}1&2&1\\2&4&0\\3&6&1\end{bmatrix}\sim\begin{bmatrix}1&2&1\\0&0&-2\\0&0&-2\end{bmatrix}\sim\begin{bmatrix}1&2&1\\0&0&-2\\0&0&0\end{bmatrix}$.
+Pivots in columns 1 and 3, so rank $=2$ and $\operatorname{Col}(A)$ has basis $\{(1,2,3),(1,0,1)\}$ (original columns!). Free variable $x_2=s$: $x_3=0$, $x_1=-2s$, so $\operatorname{Nul}(A)=\operatorname{Span}\{(-2,1,0)\}$ and nullity $=1$. Check: $2+1=3$ columns. ✓</div>
+<div class="trap"><b>Traps.</b> Take basis vectors for Col(A) from the <i>original</i> matrix, not the echelon form (row operations change the column space). Rank counts pivots, not non-zero entries.</div>
+<div class="quick"><b>Write-down marks:</b> nullity from rank via the rank theorem; "4 vectors in $\mathbb R^3$ are dependent"; dimension of a line/plane through 0; is a set a subspace.</div>`,
+ slides:[
+  {t:"Three questions, one test", b:[R`$\mathbf b\in$ Span? = linear combination? = do weights exist?`,R`All answered by: is $[\mathbf v_1\cdots\mathbf v_k|\mathbf b]$ consistent?`,R`Independent ⇔ pivot in every column`]},
+  {t:"Basis, dimension, rank theorem", b:[R`Basis = independent + spanning`,R`Col(A) basis: pivot columns of original $A$`,R`$\operatorname{rank}+\operatorname{nullity}=\#$columns`]}
+ ],
+ cards:[
+  [R`Span of $\{\mathbf v_1,\dots,\mathbf v_k\}$`,R`The set of all linear combinations $c_1\mathbf v_1+\dots+c_k\mathbf v_k$.`],
+  [R`How do you test if $\mathbf b$ is in a span?`,R`Row reduce $[\mathbf v_1\cdots\mathbf v_k\,|\,\mathbf b]$; $\mathbf b$ is in the span exactly when it is consistent.`],
+  [R`Linearly independent means…`,R`$c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$ only for $c_1=\dots=c_k=0$; equivalently a pivot in every column.`],
+  [R`Are 4 vectors in $\mathbb R^3$ ever independent?`,R`No. More vectors than entries is always dependent.`],
+  [R`Basis of a subspace $H$`,R`A linearly independent set that spans $H$.`],
+  [R`Basis for Col(A)`,R`The pivot columns of the original matrix $A$.`],
+  [R`rank and nullity`,R`rank = # pivot columns = dim Col(A); nullity = # free variables = dim Nul(A).`],
+  [R`Rank theorem`,R`$\operatorname{rank}(A)+\operatorname{nullity}(A)=$ number of columns of $A$.`],
+  [R`Pivot in every row of $A$ ($m\times n$) means…`,R`$A\mathbf x=\mathbf b$ is consistent for every $\mathbf b$; the columns span $\mathbb R^m$.`]
+ ]
+},
+{
+ id:"t4", n:4, title:"Orthogonality & Gram–Schmidt", lec:"Lectures 9–10",
+ guide: R`
+<h4>Why orthogonality "makes your life easier"</h4>
+<p>A set $\{\mathbf v_1,\dots,\mathbf v_k\}$ is <b>orthogonal</b> if every pair has dot product 0. It is <b>orthonormal</b> if, in addition, every vector has length 1. Normalise by dividing each vector by its length.</p>
+<p><b>Theorem:</b> an orthogonal set of non-zero vectors is linearly independent. (Dot both sides of $c_1\mathbf v_1+\dots=\mathbf 0$ with $\mathbf v_1$: every term dies except $c_1\,\mathbf v_1\cdot\mathbf v_1$, so $c_1=0$; same for each.)</p>
+<h4>Coordinates without row reduction</h4>
+<p>If $\{\mathbf b_1,\dots,\mathbf b_k\}$ is an <b>orthogonal basis</b> of $H$ and $\mathbf x\in H$:
+$$\mathbf x=\frac{\mathbf b_1\cdot\mathbf x}{\mathbf b_1\cdot\mathbf b_1}\mathbf b_1+\dots+\frac{\mathbf b_k\cdot\mathbf x}{\mathbf b_k\cdot\mathbf b_k}\mathbf b_k$$
+For an <b>orthonormal</b> basis the denominators are 1: $c_i=\mathbf b_i\cdot\mathbf x$. Each term is the projection of $\mathbf x$ onto $\mathbf b_i$. <b>Warning:</b> check orthogonality first; the formula gives garbage otherwise.</p>
+<h4>Orthogonal complement $H^\perp$</h4>
+<p>$H^\perp$ is the set of vectors orthogonal to everything in $H$. If $H=\operatorname{Span}\{\mathbf v_1,\dots,\mathbf v_k\}$, you only need $\mathbf v_i\cdot\mathbf x=0$ for each spanning vector, so <b>$H^\perp$ is the null space of the matrix whose rows are the $\mathbf v_i$</b>. Also $\dim H+\dim H^\perp=n$.</p>
+<h4>Projection</h4>
+<p>Onto a line: $\operatorname{proj}_{\mathbf u}\mathbf x=\dfrac{\mathbf x\cdot\mathbf u}{\mathbf u\cdot\mathbf u}\mathbf u$. Onto a subspace with orthogonal basis $\{\mathbf u_1,\dots,\mathbf u_k\}$: add the line projections. The leftover $\mathbf x-\operatorname{proj}\mathbf x$ lies in $H^\perp$.</p>
+<h4>The Gram–Schmidt process: turning any basis into an orthogonal one</h4>
+<p>Idea: keep the first vector, then from each new vector subtract its shadows on the vectors you already have.</p>
+<p>$\mathbf u_1=\mathbf v_1$<br>$\mathbf u_2=\mathbf v_2-\dfrac{\mathbf v_2\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1$<br>$\mathbf u_3=\mathbf v_3-\dfrac{\mathbf v_3\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1-\dfrac{\mathbf v_3\cdot\mathbf u_2}{\mathbf u_2\cdot\mathbf u_2}\mathbf u_2$<br>Then divide each by its length for an orthonormal basis. You may scale any $\mathbf u_i$ (e.g. to clear fractions) before continuing.</p>
+<div class="ex"><b>Worked example.</b> $\mathbf v_1=(1,1,1),\ \mathbf v_2=(0,1,1),\ \mathbf v_3=(0,0,1)$.<br>
+$\mathbf u_1=(1,1,1)$.<br>
+$\mathbf u_2=(0,1,1)-\tfrac23(1,1,1)=(-\tfrac23,\tfrac13,\tfrac13)$; scale by 3: $\mathbf u_2=(-2,1,1)$.<br>
+$\mathbf u_3=(0,0,1)-\tfrac13(1,1,1)-\tfrac16(-2,1,1)=(0,-\tfrac12,\tfrac12)$; scale: $\mathbf u_3=(0,-1,1)$.<br>
+Check: all three pairwise dot products are 0. ✓ Orthonormal: $\tfrac1{\sqrt3}(1,1,1),\ \tfrac1{\sqrt6}(-2,1,1),\ \tfrac1{\sqrt2}(0,-1,1)$.<br>
+<b>Coordinates of $\mathbf x=(3,1,2)$:</b> $c_1=\tfrac63=2$, $c_2=\tfrac{-6+1+2}{6}=-\tfrac12$, $c_3=\tfrac{-1+2}{2}=\tfrac12$. Check: $2(1,1,1)-\tfrac12(-2,1,1)+\tfrac12(0,-1,1)=(3,1,2)$ ✓</div>
+<div class="trap"><b>Traps.</b> In Gram–Schmidt subtract projections onto the new $\mathbf u$'s, not the old $\mathbf v$'s. Use $\mathbf u\cdot\mathbf u$ (squared length) in the denominator, not $\|\mathbf u\|$.</div>
+<div class="quick"><b>Write-down marks:</b> is a set orthogonal or orthonormal; $\dim H^\perp=n-\dim H$; a coordinate via $\frac{\mathbf b\cdot\mathbf x}{\mathbf b\cdot\mathbf b}$.</div>`,
+ slides:[
+  {t:"Orthogonal sets", b:[R`Pairwise dot = 0; orthonormal adds length 1`,R`Orthogonal + non-zero ⇒ independent`,R`Coordinates: $c_i=\frac{\mathbf b_i\cdot\mathbf x}{\mathbf b_i\cdot\mathbf b_i}$`]},
+  {t:"Complement and Gram–Schmidt", b:[R`$H^\perp$ = Nul of matrix with rows $\mathbf v_i$`,R`$\mathbf u_k=\mathbf v_k-\sum_{j<k}\frac{\mathbf v_k\cdot\mathbf u_j}{\mathbf u_j\cdot\mathbf u_j}\mathbf u_j$`,R`Scale to clear fractions; normalise at the end`]}
+ ],
+ cards:[
+  [R`Orthogonal set`,R`Every pair of distinct vectors has dot product 0.`],
+  [R`Orthonormal set`,R`Orthogonal and every vector has length 1.`],
+  [R`Orthogonal set of non-zero vectors is always…`,R`Linearly independent.`],
+  [R`Coordinate $c_i$ of $\mathbf x$ in an orthogonal basis`,R`$c_i=\dfrac{\mathbf b_i\cdot\mathbf x}{\mathbf b_i\cdot\mathbf b_i}$ (just $\mathbf b_i\cdot\mathbf x$ if orthonormal).`],
+  [R`$H^\perp$ definition`,R`All vectors orthogonal to every vector in $H$.`],
+  [R`How to compute $H^\perp$ for $H=\operatorname{Span}\{\mathbf v_1,\dots,\mathbf v_k\}$`,R`Solve $\mathbf v_1\cdot\mathbf x=0,\dots,\mathbf v_k\cdot\mathbf x=0$: the null space of the matrix with rows $\mathbf v_i$.`],
+  [R`$\dim H+\dim H^\perp=$ ?`,R`$n$ (for $H\subseteq\mathbb R^n$).`],
+  [R`Gram–Schmidt step for $\mathbf u_2$`,R`$\mathbf u_2=\mathbf v_2-\frac{\mathbf v_2\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1$`]
+ ]
+},
+{
+ id:"t5", n:5, title:"Transposition & least squares", lec:"Lecture 11",
+ guide: R`
+<h4>Transpose</h4>
+<p>$A^T$ turns rows into columns: $(A^T)_{ij}=A_{ji}$. An $m\times n$ matrix becomes $n\times m$.</p>
+<ul><li>$(A^T)^T=A$, $(A+B)^T=A^T+B^T$, $(cA)^T=cA^T$</li>
+<li><b>$(AB)^T=B^TA^T$</b> (order reverses)</li>
+<li>Dot product as matrix product: $\mathbf x\cdot\mathbf y=\mathbf x^T\mathbf y$, and so $(A\mathbf x)\cdot\mathbf y=\mathbf x\cdot(A^T\mathbf y)$.</li></ul>
+<h4>The problem: inconsistent systems in practice</h4>
+<p>Measurements are noisy. Fitting $aX+b=Y$ to four measured points gives four equations in two unknowns, which usually has <b>no exact solution</b>. So we stop asking for $A\mathbf x=\mathbf b$ and ask for $A\hat{\mathbf x}$ <b>as close as possible</b> to $\mathbf b$: minimise $\|\mathbf b-A\hat{\mathbf x}\|$. That $\hat{\mathbf x}$ is the <b>least-squares solution</b>.</p>
+<h4>The geometric idea</h4>
+<p>Every $A\mathbf x$ lives in $\operatorname{Col}(A)$. The point of $\operatorname{Col}(A)$ closest to $\mathbf b$ is the orthogonal projection $\hat{\mathbf b}=\operatorname{proj}_{\operatorname{Col}(A)}\mathbf b$. So:</p>
+<ol><li>Find an <b>orthogonal</b> basis of $\operatorname{Col}(A)$ (Gram–Schmidt if needed) and compute $\hat{\mathbf b}$.</li>
+<li>Solve the now-consistent system $A\hat{\mathbf x}=\hat{\mathbf b}$.</li></ol>
+<p><b>Least-squares error</b> $=\|\mathbf b-\hat{\mathbf b}\|=\sqrt{(b_1-\hat b_1)^2+\dots}$. If $A\mathbf x=\mathbf b$ was already consistent, the error is 0 and $\hat{\mathbf x}$ is the ordinary solution.</p>
+<div class="ex"><b>Worked example.</b> $A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix}$, $\mathbf b=(6,0,0)$.<br>
+<b>Step 1.</b> Columns $(1,1,1),(0,1,2)$ are not orthogonal. Gram–Schmidt: $\mathbf u_2=(0,1,2)-\tfrac33(1,1,1)=(-1,0,1)$.<br>
+$\hat{\mathbf b}=\tfrac{6}{3}(1,1,1)+\tfrac{-6}{2}(-1,0,1)=(2,2,2)+(3,0,-3)=(5,2,-1)$.<br>
+<b>Step 2.</b> Solve $A\hat{\mathbf x}=(5,2,-1)$: $\hat x_1=5$, $\hat x_1+\hat x_2=2\Rightarrow\hat x_2=-3$ (check: $5-6=-1$ ✓). $\hat{\mathbf x}=(5,-3)$.<br>
+<b>Error:</b> $\mathbf b-\hat{\mathbf b}=(1,-2,1)$, so error $=\sqrt6\approx2.45$.</div>
+<div class="trap"><b>Traps.</b> The projection formula needs an orthogonal basis for Col(A). The error is a length (take the square root); the "sum of squares" is its square.</div>
+<div class="quick"><b>Write-down marks:</b> size of $A^T$, $(AB)^T=B^TA^T$, "least-squares error is 0 exactly when the system is consistent".</div>`,
+ slides:[
+  {t:"Transpose rules", b:[R`$(A^T)_{ij}=A_{ji}$; $m\times n\to n\times m$`,R`$(AB)^T=B^TA^T$`,R`$\mathbf x\cdot\mathbf y=\mathbf x^T\mathbf y$`]},
+  {t:"Least squares by projection", b:[R`Want $\min\|\mathbf b-A\hat{\mathbf x}\|$`,R`1. $\hat{\mathbf b}=\operatorname{proj}_{\operatorname{Col}A}\mathbf b$ (orthogonal basis)`,R`2. Solve $A\hat{\mathbf x}=\hat{\mathbf b}$; error $=\|\mathbf b-\hat{\mathbf b}\|$`]}
+ ],
+ cards:[
+  [R`$(AB)^T$`,R`$B^TA^T$ (order reverses).`],
+  [R`Dot product as a matrix product`,R`$\mathbf x\cdot\mathbf y=\mathbf x^T\mathbf y$.`],
+  [R`What does a least-squares solution minimise?`,R`$\|\mathbf b-A\hat{\mathbf x}\|$, the distance between $\mathbf b$ and $A\hat{\mathbf x}$.`],
+  [R`What is $\hat{\mathbf b}$?`,R`The orthogonal projection of $\mathbf b$ onto Col(A): the closest point of Col(A) to $\mathbf b$.`],
+  [R`Least-squares error`,R`$\|\mathbf b-\hat{\mathbf b}\|$.`],
+  [R`When is the least-squares error 0?`,R`Exactly when $A\mathbf x=\mathbf b$ is consistent; then $\hat{\mathbf x}$ is the ordinary solution.`],
+  [R`If $A$ is $5\times 3$, what size is $A^T A$?`,R`$3\times3$.`]
+ ]
+},
+{
+ id:"t6", n:6, title:"The normal equation", lec:"Lecture 12",
+ guide: R`
+<h4>Where it comes from</h4>
+<p>At the best fit, the error vector $\mathbf b-A\hat{\mathbf x}$ is <b>orthogonal to Col(A)</b>, so it is orthogonal to every column of $A$. Writing "dot with every column is 0" as one matrix equation:
+$$A^T(\mathbf b-A\hat{\mathbf x})=\mathbf 0\quad\Longrightarrow\quad \boxed{A^TA\,\hat{\mathbf x}=A^T\mathbf b}$$
+This is the <b>normal equation</b>. It skips Gram–Schmidt entirely: just compute two products and solve a small square system.</p>
+<p>If the columns of $A$ are linearly independent, $A^TA$ is invertible and $\hat{\mathbf x}=(A^TA)^{-1}A^T\mathbf b$ (unique).</p>
+<h4>Regression (fitting a line to data)</h4>
+<p>Model $y=\beta_0+\beta_1x$ with data $(x_1,y_1),\dots,(x_m,y_m)$. In the lecture's language:</p>
+<ul><li><b>design matrix</b> $X=\begin{bmatrix}1&x_1\\\vdots&\vdots\\1&x_m\end{bmatrix}$, <b>parameter vector</b> $\boldsymbol\beta=(\beta_0,\beta_1)$, <b>observation vector</b> $\mathbf y$;</li>
+<li>normal equation $X^TX\hat{\boldsymbol\beta}=X^T\mathbf y$;</li>
+<li>error $\|\mathbf y-X\hat{\boldsymbol\beta}\|$.</li></ul>
+<p>For a line, $X^TX=\begin{bmatrix}m&\sum x\\\sum x&\sum x^2\end{bmatrix}$ and $X^T\mathbf y=\begin{bmatrix}\sum y\\\sum xy\end{bmatrix}$, so you can fill these in quickly. For $y=ax+b$ the columns are swapped ($[x\ \ 1]$); just keep track of which parameter is which. A parabola adds a column of $x^2$.</p>
+<div class="ex"><b>Worked example.</b> Fit $y=\beta_0+\beta_1x$ to $(1,1),(2,2),(3,2)$.<br>
+$X^TX=\begin{bmatrix}3&6\\6&14\end{bmatrix}$, $X^T\mathbf y=\begin{bmatrix}5\\11\end{bmatrix}$ (since $1+4+6=11$).<br>
+$\det=42-36=6$, so $\hat{\boldsymbol\beta}=\tfrac16\begin{bmatrix}14&-6\\-6&3\end{bmatrix}\begin{bmatrix}5\\11\end{bmatrix}=\tfrac16\begin{bmatrix}4\\3\end{bmatrix}=\begin{bmatrix}2/3\\1/2\end{bmatrix}$.<br>
+Least-squares line: $y=\tfrac23+\tfrac12x$. Residuals $-\tfrac16,\tfrac13,-\tfrac16$; error $=\sqrt{1/6}\approx0.408$.</div>
+<div class="trap"><b>Traps.</b> It is $A^TA$, not $AA^T$. Keep the column of 1s. Write the final answer as the equation of the line, not just the vector.</div>
+<div class="quick"><b>Write-down marks:</b> state the normal equation; size of the design matrix ($m\times2$ for a line); "$A^TA$ invertible ⇔ columns of $A$ independent".</div>`,
+ slides:[
+  {t:"Normal equation", b:[R`Error $\perp$ Col(A) ⇒ $A^T(\mathbf b-A\hat{\mathbf x})=\mathbf 0$`,R`$A^TA\hat{\mathbf x}=A^T\mathbf b$`,R`Independent columns ⇒ unique $\hat{\mathbf x}=(A^TA)^{-1}A^T\mathbf b$`]},
+  {t:"Regression line", b:[R`Design matrix $X=[\mathbf 1\ \ \mathbf x]$`,R`$X^TX=\begin{bmatrix}m&\sum x\\\sum x&\sum x^2\end{bmatrix}$, $X^T\mathbf y=\begin{bmatrix}\sum y\\\sum xy\end{bmatrix}$`,R`Answer as $y=\hat\beta_0+\hat\beta_1x$`]}
+ ],
+ cards:[
+  [R`The normal equation`,R`$A^TA\hat{\mathbf x}=A^T\mathbf b$`],
+  [R`Why is it called "normal"?`,R`The error $\mathbf b-A\hat{\mathbf x}$ is normal (orthogonal) to Col(A).`],
+  [R`When is $A^TA$ invertible?`,R`When the columns of $A$ are linearly independent.`],
+  [R`Design matrix for $y=\beta_0+\beta_1 x$ with $m$ points`,R`$m\times2$: a column of 1s and a column of the $x$-values.`],
+  [R`$X^TX$ for a straight-line fit`,R`$\begin{bmatrix}m&\sum x_i\\\sum x_i&\sum x_i^2\end{bmatrix}$`],
+  [R`$X^T\mathbf y$ for a straight-line fit`,R`$\begin{bmatrix}\sum y_i\\\sum x_iy_i\end{bmatrix}$`]
+ ]
+},
+{
+ id:"t7", n:7, title:"Elementary matrices", lec:"Lecture 13",
+ guide: R`
+<h4>Matrix operations you need</h4>
+<ul><li><b>Addition</b> and <b>scalar multiplication</b>: entry by entry (same sizes only).</li>
+<li><b>Matrix–vector product</b>: $A\mathbf x$ = combination of columns. Lecture example: $\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}\begin{bmatrix}-1\\3\\1\end{bmatrix}=-1\begin{bmatrix}1\\4\end{bmatrix}+3\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}3\\6\end{bmatrix}=\begin{bmatrix}8\\17\end{bmatrix}$.</li>
+<li><b>Matrix product</b>: for $A$ ($m\times n$) and $B$ ($n\times p$), $AB=[A\mathbf b_1\ A\mathbf b_2\ \cdots\ A\mathbf b_p]$, size $m\times p$. Entry $(i,j)$ = row $i$ of $A$ dotted with column $j$ of $B$ (the "cake and cookies" picture: cost per gram × grams per recipe).</li>
+<li><b>Order matters:</b> $AB\neq BA$ in general; $BA$ may not even be defined.</li></ul>
+<h4>Row operations are matrix multiplications</h4>
+<p>An <b>elementary matrix</b> $E$ is what you get by doing <b>one</b> row operation to the identity $I$. Then doing that same row operation to any $A$ is the same as computing $EA$.</p>
+<ul><li>Swap $R_1\leftrightarrow R_2$ (3×3): $E=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$, and $E\begin{bmatrix}1&2\\3&4\\5&6\end{bmatrix}=\begin{bmatrix}3&4\\1&2\\5&6\end{bmatrix}$.</li>
+<li>Scale $R_2$ by $k$: $E=\begin{bmatrix}1&0\\0&k\end{bmatrix}$.</li>
+<li>$R_1\to R_1+kR_2$: $E=\begin{bmatrix}1&k\\0&1\end{bmatrix}$.</li></ul>
+<p>Size rule: $E$ is $m\times m$ when $A$ has $m$ rows. A whole reduction $A\to B$ is $E_k\cdots E_2E_1A=B$ (the first operation sits closest to $A$).</p>
+<h4>Inverses of elementary matrices</h4>
+<p>Every elementary matrix is invertible, and its inverse is the opposite operation: a swap undoes itself; scale by $k$ is undone by $1/k$; "add $k\times R_j$" is undone by "add $-k\times R_j$".</p>
+<div class="ex"><b>Worked example.</b> $A=\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}$; the operation $R_2\to R_2-4R_1$ has $E=\begin{bmatrix}1&0\\-4&1\end{bmatrix}$ and $EA=\begin{bmatrix}1&2&3\\0&-3&-6\end{bmatrix}$. $E^{-1}=\begin{bmatrix}1&0\\4&1\end{bmatrix}$.<br>
+<b>Product practice.</b> With $B=\begin{bmatrix}-1&2\\3&0\\1&1\end{bmatrix}$: $AB=\begin{bmatrix}8&5\\17&14\end{bmatrix}$ ($2\times3$ times $3\times2$ gives $2\times2$).</div>
+<div class="trap"><b>Traps.</b> Multiply $E$ on the <b>left</b> for row operations. Check sizes before multiplying: inner numbers must match.</div>
+<div class="quick"><b>Write-down marks:</b> write down $E$ for a given operation; write down $E^{-1}$; size of a product or "undefined".</div>`,
+ slides:[
+  {t:"Matrix products", b:[R`$(m\times n)(n\times p)=m\times p$`,R`$AB=[A\mathbf b_1\cdots A\mathbf b_p]$; entry = row·column`,R`$AB\neq BA$ in general`]},
+  {t:"Elementary matrices", b:[R`Do one row op to $I$ → $E$`,R`Row op on $A$ = $EA$`,R`$E^{-1}$ = the reverse operation`]}
+ ],
+ cards:[
+  [R`What is an elementary matrix?`,R`The result of performing one elementary row operation on an identity matrix.`],
+  [R`How do you apply a row operation using $E$?`,R`Multiply on the left: $EA$.`],
+  [R`$E$ for $R_2\to R_2+3R_1$ (2×2)`,R`$\begin{bmatrix}1&0\\3&1\end{bmatrix}$`],
+  [R`Inverse of "$R_2\to R_2+3R_1$"`,R`"$R_2\to R_2-3R_1$": $\begin{bmatrix}1&0\\-3&1\end{bmatrix}$`],
+  [R`Size of $AB$ for $A$ $2\times3$, $B$ $3\times4$`,R`$2\times4$. ($BA$ is undefined.)`],
+  [R`Entry $(i,j)$ of $AB$`,R`Row $i$ of $A$ dotted with column $j$ of $B$.`],
+  [R`Is $AB=BA$?`,R`Not in general: order matters.`]
+ ]
+},
+{
+ id:"t8", n:8, title:"Inverse matrices", lec:"Lecture 14",
+ guide: R`
+<h4>Why we want inverses</h4>
+<p>For numbers, $ax=b$ gives $x=b/a$. For matrices there is <b>no division</b>; instead we multiply by an inverse. ("$B/A$" is meaningless because $A^{-1}B$ and $BA^{-1}$ are usually different.)</p>
+<h4>Definition</h4>
+<p>An $n\times n$ matrix $A$ is <b>invertible</b> if there is $C$ with $AC=I_n$ and $CA=I_n$. Then $C=A^{-1}$, and it is <b>unique</b> (if $C,D$ are both inverses: $C=CI=C(AD)=(CA)D=ID=D$). Only <b>square</b> matrices have inverses.</p>
+<h4>Solving systems</h4>
+<p>If $A$ is invertible, $A\mathbf x=\mathbf b$ has the <b>unique</b> solution $\mathbf x=A^{-1}\mathbf b$ for every $\mathbf b$. (Consistent for all $\mathbf b$: pivot in every row. Unique: pivot in every column.)</p>
+<h4>The 2×2 shortcut</h4>
+<p>$$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix},\qquad ad-bc\neq0$$
+Swap the diagonal, negate the off-diagonal, divide by the determinant. If $ad-bc=0$ the matrix is not invertible.</p>
+<h4>The algorithm for any size</h4>
+<p>Row reduce the super-augmented matrix $[A\,|\,I_n]$. If $A\sim I_n$, you end with $[I_n\,|\,A^{-1}]$. If $A$ does not reduce to $I$ (a row of zeros appears on the left), $A$ is <b>not invertible</b>. Why it works: column $j$ of $A^{-1}$ solves $A\mathbf c_j=\mathbf e_j$, and we solve all $n$ systems at once.</p>
+<h4>The big equivalence list (square $A$)</h4>
+<p>$A$ invertible ⇔ $A\sim I$ ⇔ pivot in every row and column ⇔ $A\mathbf x=\mathbf b$ consistent for all $\mathbf b$ ⇔ $A\mathbf x=\mathbf 0$ only trivial ⇔ columns independent ⇔ rank $=n$ ⇔ nullity $=0$ ⇔ $T(\mathbf x)=A\mathbf x$ injective/surjective ⇔ 0 is not an eigenvalue.</p>
+<p>Rules: $(A^{-1})^{-1}=A$, $(AB)^{-1}=B^{-1}A^{-1}$, $(A^T)^{-1}=(A^{-1})^T$.</p>
+<div class="ex"><b>Worked example 1 (Lecture 14).</b> $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$: $\det=-2$, $A^{-1}=\begin{bmatrix}-2&1\\3/2&-1/2\end{bmatrix}$. Solve $A\mathbf x=(4,10)$: $\mathbf x=A^{-1}\mathbf b=(-8+10,\ 6-5)=(2,1)$.</div>
+<div class="ex"><b>Worked example 2 (Lecture 14).</b> $A=\begin{bmatrix}1&0&-2\\-3&1&4\\2&-3&4\end{bmatrix}$. Row reduce $[A|I]$: $R_2+3R_1$, $R_3-2R_1$ → $R_3+3R_2$ → $R_1+R_3$, $R_2+R_3$ → $R_3\div2$, giving
+$$A^{-1}=\begin{bmatrix}8&3&1\\10&4&1\\7/2&3/2&1/2\end{bmatrix}$$
+Check one entry of $AA^{-1}$: row 1 · column 1 $=8+0-7=1$ ✓.</div>
+<div class="trap"><b>Traps.</b> Do every row operation on both halves. A non-square matrix is never invertible. $(AB)^{-1}$ reverses the order.</div>
+<div class="quick"><b>Write-down marks:</b> a 2×2 inverse; "is this invertible?" (det ≠ 0 / pivots); $(AB)^{-1}=B^{-1}A^{-1}$.</div>`,
+ slides:[
+  {t:"Inverse: definition and use", b:[R`$AC=CA=I_n$; unique; square only`,R`Invertible ⇒ $\mathbf x=A^{-1}\mathbf b$ unique`,R`No matrix division`]},
+  {t:"Computing inverses", b:[R`2×2: $\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$`,R`$[A|I]\sim[I|A^{-1}]$`,R`Can't reach $I$ ⇒ not invertible`]}
+ ],
+ cards:[
+  [R`Definition of $A^{-1}$`,R`An $n\times n$ matrix $C$ with $AC=I_n$ and $CA=I_n$.`],
+  [R`Inverse of $\begin{bmatrix}a&b\\c&d\end{bmatrix}$`,R`$\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$, if $ad-bc\neq0$.`],
+  [R`Inverse algorithm`,R`Row reduce $[A\,|\,I]$; if the left becomes $I$, the right is $A^{-1}$; otherwise not invertible.`],
+  [R`$(AB)^{-1}$`,R`$B^{-1}A^{-1}$`],
+  [R`Solution of $A\mathbf x=\mathbf b$ when $A$ invertible`,R`$\mathbf x=A^{-1}\mathbf b$, unique.`],
+  [R`Is $\begin{bmatrix}2&4\\1&2\end{bmatrix}$ invertible?`,R`No: $ad-bc=4-4=0$.`],
+  [R`Can a $2\times3$ matrix be invertible?`,R`No: only square matrices are invertible.`]
+ ]
+},
+{
+ id:"t9", n:9, title:"Linear transformations", lec:"Lecture 15",
+ guide: R`
+<h4>What "linear" means</h4>
+<p>A transformation $T:\mathbb R^n\to\mathbb R^m$ is <b>linear</b> if for all vectors and scalars:</p>
+<ul><li>$T(c\mathbf x)=c\,T(\mathbf x)$ (scaling is preserved)</li><li>$T(\mathbf x+\mathbf y)=T(\mathbf x)+T(\mathbf y)$ (addition is preserved)</li></ul>
+<p>Lecture 15 motivates this with rotation: rotating a scaled vector = scaling the rotated vector, and rotating a sum = summing the rotations.</p>
+<p><b>Fast "not linear" test:</b> a linear $T$ must send $\mathbf 0$ to $\mathbf 0$. Anything with a constant term ($x_1+1$), a product ($x_1x_2$), a square, an absolute value, a $\sin$ etc. fails. To prove non-linearity, give one counterexample.</p>
+<h4>Basis images determine everything</h4>
+<p>If $\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n$ then $T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)$.</p>
+<h4>The standard matrix</h4>
+<p>Every linear transformation is a matrix transformation: $T(\mathbf x)=A\mathbf x$ with the unique $m\times n$ matrix
+$$A=\big[\,T(\mathbf e_1)\ \ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)\,\big]$$
+Recipe: feed in each standard basis vector, and the outputs are the columns.</p>
+<h4>Standard matrices to know</h4>
+<ul><li>Rotation by $\alpha$ (anticlockwise): $\begin{bmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{bmatrix}$; $90^\circ$: $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$.</li>
+<li>Reflection in the $x_1$-axis: $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$; in the line $x_2=x_1$: $\begin{bmatrix}0&1\\1&0\end{bmatrix}$.</li>
+<li>Projection onto the $x_1$-axis: $\begin{bmatrix}1&0\\0&0\end{bmatrix}$. Shear: $\begin{bmatrix}1&k\\0&1\end{bmatrix}$. Scaling by $k$: $kI$.</li></ul>
+<h4>Composition</h4>
+<p>If $T_1$ has matrix $A_1$ and $T_2$ has $A_2$, then $T_3(\mathbf x)=T_2(T_1(\mathbf x))$ has matrix <b>$A_3=A_2A_1$</b>: the transformation applied first sits on the right. Rotating twice by $\alpha$: $R_\alpha R_\alpha=R_{2\alpha}$, which gives the double-angle formulas $\cos2\alpha=\cos^2\alpha-\sin^2\alpha$, $\sin2\alpha=2\sin\alpha\cos\alpha$.</p>
+<div class="ex"><b>Worked example (Lecture 15).</b> Rotate $P=(2,3)$ by $\tfrac14\pi$: $R(\mathbf e_1)=(\tfrac12\sqrt2,\tfrac12\sqrt2)$, $R(\mathbf e_2)=(-\tfrac12\sqrt2,\tfrac12\sqrt2)$. $R(2\mathbf e_1+3\mathbf e_2)=2R(\mathbf e_1)+3R(\mathbf e_2)=(-\tfrac12\sqrt2,\ \tfrac52\sqrt2)$.</div>
+<div class="ex"><b>Worked example 2.</b> $T(x_1,x_2)=(x_1-x_2,\ 2x_1,\ x_1+3x_2)$. $T(\mathbf e_1)=(1,2,1)$, $T(\mathbf e_2)=(-1,0,3)$, so $A=\begin{bmatrix}1&-1\\2&0\\1&3\end{bmatrix}$ ($3\times2$ because $\mathbb R^2\to\mathbb R^3$). $T(3,-1)=(4,6,0)$.</div>
+<div class="trap"><b>Traps.</b> $T(\mathbf e_j)$ goes in as a <b>column</b>, not a row. Size is (output dimension) × (input dimension). Composition order: "first $T_1$ then $T_2$" is $A_2A_1$.</div>
+<div class="quick"><b>Write-down marks:</b> rotation/reflection matrices; size of the standard matrix; "is $T$ linear?" via $T(\mathbf 0)$.</div>`,
+ slides:[
+  {t:"Linear transformations", b:[R`$T(c\mathbf x)=cT(\mathbf x)$, $T(\mathbf x+\mathbf y)=T(\mathbf x)+T(\mathbf y)$`,R`Quick fail: $T(\mathbf 0)\neq\mathbf 0$`,R`Standard matrix $A=[T(\mathbf e_1)\cdots T(\mathbf e_n)]$, size $m\times n$`]},
+  {t:"Geometry and composition", b:[R`Rotation $\begin{bmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{bmatrix}$`,R`Reflections, projections, shears`,R`$T_2\circ T_1$ ↔ $A_2A_1$`]}
+ ],
+ cards:[
+  [R`Two conditions for $T$ to be linear`,R`$T(c\mathbf x)=cT(\mathbf x)$ and $T(\mathbf x+\mathbf y)=T(\mathbf x)+T(\mathbf y)$.`],
+  [R`Quickest way to show $T$ is NOT linear`,R`Show $T(\mathbf 0)\neq\mathbf 0$, or give one counterexample to a property.`],
+  [R`Standard matrix of $T$`,R`$A=[T(\mathbf e_1)\ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)]$`],
+  [R`Size of the standard matrix of $T:\mathbb R^n\to\mathbb R^m$`,R`$m\times n$.`],
+  [R`Rotation by $\alpha$ matrix`,R`$\begin{bmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{bmatrix}$`],
+  [R`Matrix of "do $T_1$, then $T_2$"`,R`$A_2A_1$.`],
+  [R`Reflection in the line $x_2=x_1$`,R`$\begin{bmatrix}0&1\\1&0\end{bmatrix}$`]
+ ]
+},
+{
+ id:"t10", n:10, title:"Inversion, injectivity & surjectivity", lec:"Lecture 16",
+ guide: R`
+<h4>Inverting a transformation</h4>
+<p>$S:\mathbb R^n\to\mathbb R^n$ is an inverse of $T$ if $S(T(\mathbf x))=\mathbf x$ for all $\mathbf x$ and $T(S(\mathbf y))=\mathbf y$ for all $\mathbf y$ (undo, and redo). If it exists, $S$ is <b>unique</b> (written $T^{-1}$), <b>linear</b>, and has standard matrix <b>$A^{-1}$</b>.</p>
+<p>Example: the inverse of rotation by $\alpha$ is rotation by $-\alpha$. Using $\cos(-\alpha)=\cos\alpha$ (even) and $\sin(-\alpha)=-\sin\alpha$ (odd), $R_{-\alpha}=\begin{bmatrix}\cos\alpha&\sin\alpha\\-\sin\alpha&\cos\alpha\end{bmatrix}$, which matches the 2×2 inverse formula since $\cos^2\alpha+\sin^2\alpha=1$.</p>
+<p>A projection, e.g. $T(x_1,x_2,x_3)=(x_1,x_2,0)$ with $A=\begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}$, is <b>not invertible</b>: you can't recover the lost $x_3$.</p>
+<h4>Injective = "at most one" (one-to-one)</h4>
+<p>$T$ is injective if $T(\mathbf x)=\mathbf y$ has <b>at most one</b> solution for each $\mathbf y$. Analogy: $f(x)=e^x$ is injective; $f(x)=x^2$ is not ($\pm\sqrt y$).</p>
+<p><b>Theorem:</b> $T$ injective ⇔ $A$ has a <b>pivot in every column</b> ⇔ $A\mathbf x=\mathbf 0$ has only the trivial solution ⇔ columns independent ⇔ nullity 0.</p>
+<h4>Surjective = "at least one" (onto)</h4>
+<p>$T$ is surjective if $T(\mathbf x)=\mathbf y$ has <b>at least one</b> solution for each $\mathbf y$. Analogy: $x^3-3x$ is surjective; $e^x$ is not (never $\le0$).</p>
+<p><b>Theorem:</b> $T$ surjective ⇔ $A$ has a <b>pivot in every row</b> ⇔ columns span $\mathbb R^m$ ⇔ rank $=m$.</p>
+<h4>Size shortcuts (instant marks)</h4>
+<ul><li>$A$ is $m\times n$ with $n>m$ (wide): at most $m$ pivots, so a column is pivotless → <b>never injective</b>.</li>
+<li>$n<m$ (tall): a row is pivotless → <b>never surjective</b>.</li>
+<li>Square: injective ⇔ surjective ⇔ invertible.</li></ul>
+<div class="ex"><b>Worked example.</b> $T:\mathbb R^3\to\mathbb R^2$, $A=\begin{bmatrix}1&2&3\\0&1&4\end{bmatrix}$ (already echelon). Pivots in both rows → <b>surjective</b>. Column 3 has no pivot → <b>not injective</b>. A non-zero vector sent to $\mathbf 0$: $x_3=t$, $x_2=-4t$, $x_1=-2x_2-3x_3=5t$, e.g. $(5,-4,1)$.</div>
+<div class="ex"><b>Showing "not surjective".</b> Row reduce $[A|\mathbf y]$ with symbols; a zero row on the left gives a condition like $y_3+2y_2-4y_1=0$. Any $\mathbf y$ breaking it (e.g. $y=(1,0,0)$ in Lecture 16) has no preimage.</div>
+<div class="trap"><b>Traps.</b> Injective ↔ columns; surjective ↔ rows. Don't mix them up: say "every column" or "every row" explicitly in your answer.</div>
+<div class="quick"><b>Write-down marks:</b> "Can $T:\mathbb R^4\to\mathbb R^3$ be injective?" (No); the inverse of a rotation; matrix of $T^{-1}$ is $A^{-1}$.</div>`,
+ slides:[
+  {t:"Inverse transformations", b:[R`$S(T(\mathbf x))=\mathbf x$, $T(S(\mathbf y))=\mathbf y$`,R`$T^{-1}$ unique, linear, matrix $A^{-1}$`,R`$R_\alpha^{-1}=R_{-\alpha}$; projections not invertible`]},
+  {t:"Injective vs surjective", b:[R`Injective: at most one solution ⇔ pivot in every <b>column</b>`,R`Surjective: at least one ⇔ pivot in every <b>row</b>`,R`Wide ⇒ not injective; tall ⇒ not surjective`]}
+ ],
+ cards:[
+  [R`Injective (definition)`,R`$T(\mathbf x)=\mathbf y$ has at most one solution for every $\mathbf y$.`],
+  [R`Surjective (definition)`,R`$T(\mathbf x)=\mathbf y$ has at least one solution for every $\mathbf y$.`],
+  [R`Injective ⇔ pivot in every…`,R`Column.`],
+  [R`Surjective ⇔ pivot in every…`,R`Row.`],
+  [R`Can $T:\mathbb R^4\to\mathbb R^3$ be injective?`,R`No: 4 columns but at most 3 pivots.`],
+  [R`Can $T:\mathbb R^2\to\mathbb R^3$ be surjective?`,R`No: 3 rows but at most 2 pivots.`],
+  [R`Standard matrix of $T^{-1}$`,R`$A^{-1}$.`],
+  [R`Inverse of rotation by $\alpha$`,R`Rotation by $-\alpha$.`]
+ ]
+},
+{
+ id:"t11", n:11, title:"Eigenspace introduction", lec:"Lecture 19 (slides 42+)",
+ guide: R`
+<h4>The idea</h4>
+<p>Most vectors change direction when you multiply by $A$. An <b>eigenvector</b> is a special direction that $A$ only stretches (or flips): $A\mathbf x=\lambda\mathbf x$.</p>
+<p><b>Definition.</b> $\lambda$ is an <b>eigenvalue</b> of a square matrix $A$ if there is a <b>non-zero</b> $\mathbf x$ with $A\mathbf x=\lambda\mathbf x$. Such $\mathbf x$ is an <b>eigenvector</b> for $\lambda$. ($\mathbf x=\mathbf 0$ never counts as an eigenvector; $\lambda=0$ is allowed.)</p>
+<h4>Task 1: is a given vector an eigenvector?</h4>
+<p>Just multiply and see whether the answer is a multiple of $\mathbf x$.</p>
+<div class="ex">$A=\begin{bmatrix}1&-1\\6&-4\end{bmatrix}$. For $\mathbf x=(1,3)$: $A\mathbf x=(-2,-6)=-2\mathbf x$, so yes, with $\lambda=-2$. For $\mathbf x=(-1,3)$: $A\mathbf x=(-4,-18)$, not a multiple of $(-1,3)$, so no.</div>
+<h4>Task 2: is a given number an eigenvalue?</h4>
+<p>$A\mathbf x=\lambda\mathbf x \iff A\mathbf x-\lambda I\mathbf x=\mathbf 0\iff (A-\lambda I)\mathbf x=\mathbf 0$. That is a <b>homogeneous system</b>. So:</p>
+<p><b>$\lambda$ is an eigenvalue ⇔ $(A-\lambda I)\mathbf x=\mathbf 0$ has non-trivial solutions ⇔ $A-\lambda I$ has a free variable ⇔ $\operatorname{rank}(A-\lambda I)<n$ ⇔ $A-\lambda I$ is not invertible.</b></p>
+<div class="ex"><b>Lecture 19 example.</b> $A=\begin{bmatrix}3&2\\3&8\end{bmatrix}$.<br>
+$\lambda=2$: $A-2I=\begin{bmatrix}1&2\\3&6\end{bmatrix}\sim\begin{bmatrix}1&2\\0&0\end{bmatrix}$, rank 1 → non-trivial solutions → <b>2 is an eigenvalue</b>.<br>
+$\lambda=3$: $A-3I=\begin{bmatrix}0&2\\3&5\end{bmatrix}$, rank 2 → only the trivial solution ($x_1=x_2=0$) → <b>3 is not</b>.</div>
+<h4>Instant facts</h4>
+<ul><li>Triangular (or diagonal) matrix: eigenvalues are the diagonal entries.</li>
+<li>$0$ is an eigenvalue ⇔ $A$ is not invertible.</li>
+<li>Any non-zero multiple of an eigenvector is again an eigenvector for the same $\lambda$.</li></ul>
+<div class="trap"><b>Traps.</b> Subtract $\lambda$ only on the diagonal ($A-\lambda I$, not $A-\lambda$ in every entry). An eigenvector must be non-zero.</div>
+<div class="quick"><b>Write-down marks:</b> eigenvalues of a triangular matrix; "is $\mathbf x$ an eigenvector?" by one multiplication; λ = 0 ⇔ singular.</div>`,
+ slides:[
+  {t:"Eigenvalues and eigenvectors", b:[R`$A\mathbf x=\lambda\mathbf x$, $\mathbf x\neq\mathbf 0$`,R`Check a vector: compute $A\mathbf x$, look for a multiple`,R`Check a number: does $(A-\lambda I)\mathbf x=\mathbf 0$ have a free variable?`]}
+ ],
+ cards:[
+  [R`Definition of eigenvalue`,R`$\lambda$ such that $A\mathbf x=\lambda\mathbf x$ for some non-zero $\mathbf x$.`],
+  [R`Can the zero vector be an eigenvector?`,R`No. (But 0 can be an eigenvalue.)`],
+  [R`How to check whether $\mathbf x$ is an eigenvector`,R`Compute $A\mathbf x$; it is an eigenvector if $A\mathbf x=\lambda\mathbf x$ for some scalar $\lambda$.`],
+  [R`$\lambda$ is an eigenvalue ⇔ ?`,R`$(A-\lambda I)\mathbf x=\mathbf 0$ has a non-trivial solution ⇔ $A-\lambda I$ is not invertible.`],
+  [R`Eigenvalues of $\begin{bmatrix}2&7\\0&-5\end{bmatrix}$`,R`$2$ and $-5$ (triangular: read the diagonal).`],
+  [R`0 is an eigenvalue of $A$ ⇔ ?`,R`$A$ is not invertible.`]
+ ]
+},
+{
+ id:"t12", n:12, title:"Eigenspaces", lec:"Lecture 20",
+ guide: R`
+<h4>Eigenspace</h4>
+<p>For an eigenvalue $\lambda$ there are always infinitely many eigenvectors. Collect all solutions of $(A-\lambda I)\mathbf x=\mathbf 0$:
+$$E_\lambda=\operatorname{Nul}(A-\lambda I)$$
+This is the <b>eigenspace</b>: all eigenvectors for $\lambda$ together with $\mathbf 0$. It is a subspace of $\mathbb R^n$, so give its answer as a Span of basis vectors.</p>
+<h4>Finding the eigenvalues: the characteristic equation</h4>
+<p>$\lambda$ is an eigenvalue ⇔ $A-\lambda I$ is not invertible ⇔ <b>$\det(A-\lambda I)=0$</b>, the <b>characteristic equation</b>. $\det(A-\lambda I)$ is a polynomial of degree $n$.</p>
+<ul><li>2×2: $\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$, and the characteristic polynomial is $\lambda^2-(\operatorname{tr}A)\lambda+\det A$.</li>
+<li>3×3: cofactor expansion along a row: $\det M=m_{11}\det M_{11}-m_{12}\det M_{12}+m_{13}\det M_{13}$ (choose a row or column with zeros if you can).</li></ul>
+<div class="ex"><b>2×2 example.</b> $A=\begin{bmatrix}3&2\\3&8\end{bmatrix}$: $(3-\lambda)(8-\lambda)-6=\lambda^2-11\lambda+18=(\lambda-2)(\lambda-9)$.<br>
+$\lambda=2$: $[A-2I|\mathbf 0]\sim\begin{bmatrix}1&2&0\\0&0&0\end{bmatrix}$ ⇒ $x_1=-2x_2$ ⇒ $E_2=\operatorname{Span}\{(-2,1)\}$.<br>
+$\lambda=9$: $A-9I=\begin{bmatrix}-6&2\\3&-1\end{bmatrix}$ ⇒ $x_2=3x_1$ ⇒ $E_9=\operatorname{Span}\{(1,3)\}$.</div>
+<div class="ex"><b>3×3 example (Lecture 20).</b> $A=\begin{bmatrix}7&4&16\\2&5&8\\-2&-2&-5\end{bmatrix}$, eigenvalues 3 and 1.<br>
+$A-3I=\begin{bmatrix}4&4&16\\2&2&8\\-2&-2&-8\end{bmatrix}\sim\begin{bmatrix}1&1&4\\0&0&0\\0&0&0\end{bmatrix}$: $x_1+x_2+4x_3=0$, two free variables ⇒ $E_3=\operatorname{Span}\{(-1,1,0),(-4,0,1)\}$.<br>
+$A-I\sim\begin{bmatrix}1&0&2\\0&1&1\\0&0&0\end{bmatrix}$ ⇒ $E_1=\operatorname{Span}\{(-2,-1,1)\}$.</div>
+<div class="ex"><b>3×3 characteristic polynomial (Lecture 20).</b> $A=\begin{bmatrix}2&5&5\\1&-2&-5\\-1&-1&2\end{bmatrix}$: expanding gives $\det(A-\lambda I)=-\lambda^3+2\lambda^2+9\lambda-18=-(\lambda-2)(\lambda-3)(\lambda+3)$, so $\lambda=2,3,-3$.</div>
+<h4>Algebraic vs geometric multiplicity</h4>
+<ul><li><b>Algebraic multiplicity</b> a.m.$(\lambda_i)$: how many times $(\lambda-\lambda_i)$ appears as a factor of $\det(A-\lambda I)$.</li>
+<li><b>Geometric multiplicity</b> g.m.$(\lambda_i)$ $=\dim E_{\lambda_i}=\dim\operatorname{Nul}(A-\lambda_iI)$ = number of free variables.</li>
+<li><b>Theorem:</b> $1\le\text{g.m.}(\lambda_i)\le\text{a.m.}(\lambda_i)\le n$.</li></ul>
+<div class="ex">$A=\begin{bmatrix}7&-2\\2&3\end{bmatrix}$: $\lambda^2-10\lambda+25=(\lambda-5)^2$ → a.m.$(5)=2$. $A-5I=\begin{bmatrix}2&-2\\2&-2\end{bmatrix}\sim\begin{bmatrix}1&-1\\0&0\end{bmatrix}$ → one free variable → g.m.$(5)=1$.<br>
+Compare $I_2$: eigenvalue 1 with a.m. 2 and g.m. 2 (every vector is an eigenvector).</div>
+<div class="trap"><b>Traps.</b> When you row reduce $A-\lambda I$ you must get at least one zero row; if you don't, your $\lambda$ (or your arithmetic) is wrong. Write eigenspaces as Spans, not single vectors.</div>
+<div class="quick"><b>Write-down marks:</b> $E_\lambda=\operatorname{Nul}(A-\lambda I)$; degree of the characteristic polynomial; the inequality g.m. ≤ a.m.; a.m. from a factorised polynomial.</div>`,
+ slides:[
+  {t:"Eigenspaces and the characteristic equation", b:[R`$E_\lambda=\operatorname{Nul}(A-\lambda I)$, a subspace`,R`Eigenvalues: $\det(A-\lambda I)=0$`,R`2×2: $\lambda^2-(\operatorname{tr}A)\lambda+\det A$`]},
+  {t:"Multiplicities", b:[R`a.m. = power of the factor`,R`g.m. = $\dim E_\lambda$ = # free variables`,R`$1\le$ g.m. $\le$ a.m. $\le n$`]}
+ ],
+ cards:[
+  [R`Eigenspace $E_\lambda$`,R`$\operatorname{Nul}(A-\lambda I)$: all eigenvectors for $\lambda$, plus $\mathbf 0$.`],
+  [R`Characteristic equation`,R`$\det(A-\lambda I)=0$.`],
+  [R`Characteristic polynomial of a 2×2 matrix`,R`$\lambda^2-(\operatorname{tr}A)\lambda+\det A$.`],
+  [R`Degree of the characteristic polynomial of an $n\times n$ matrix`,R`$n$.`],
+  [R`Algebraic multiplicity`,R`The number of times $(\lambda-\lambda_i)$ appears as a factor of $\det(A-\lambda I)$.`],
+  [R`Geometric multiplicity`,R`$\dim E_{\lambda_i}$ (the number of free variables in $(A-\lambda_iI)\mathbf x=\mathbf 0$).`],
+  [R`Inequality between multiplicities`,R`$1\le\text{g.m.}\le\text{a.m.}\le n$.`],
+  [R`$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}$`,R`$ad-bc$.`]
+ ]
+},
+{
+ id:"t13", n:13, title:"Complex eigenvalues & diagonalization", lec:"Lecture 21",
+ guide: R`
+<h4>When the characteristic equation has no real roots</h4>
+<p>$A=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ (rotation by $90^\circ$, so no real direction stays put): $\det(A-\lambda I)=\lambda^2+1=0$ gives $\lambda=\pm i$. We extend to $\mathbb C^n$: column vectors with complex entries, with addition and scalar multiplication defined as in $\mathbb R^n$.</p>
+<p>Quadratic formula with a negative discriminant: $\lambda=\dfrac{-b\pm\sqrt{b^2-4c}}{2}$ with $\sqrt{-k}=i\sqrt k$.</p>
+<h4>Finding a complex eigenvector</h4>
+<p>Exactly the same method: row reduce $[A-\lambda I\,|\,\mathbf 0]$. For a 2×2 matrix the second row is guaranteed to be a (complex) multiple of the first, so you only need <b>one</b> row.</p>
+<div class="ex">$\lambda=i$ for the matrix above: $A-iI=\begin{bmatrix}-i&-1\\1&-i\end{bmatrix}$. Row 2: $x_1-ix_2=0$, so $x_1=ix_2$ and $\mathbf x=c\begin{bmatrix}i\\1\end{bmatrix}$ (equivalently $c\begin{bmatrix}-1\\i\end{bmatrix}$, multiplying by $i$).</div>
+<h4>Real part, imaginary part, conjugate</h4>
+<p>$\mathbf z=\mathbf x+i\mathbf y$ with $\mathbf x,\mathbf y\in\mathbb R^n$; $\operatorname{Re}\mathbf z=\mathbf x$, $\operatorname{Im}\mathbf z=\mathbf y$; the conjugate is $\bar{\mathbf z}=\mathbf x-i\mathbf y$. Example: $\mathbf z=(1+3i,\,5-i)\Rightarrow\bar{\mathbf z}=(1-3i,\,5+i)$.</p>
+<p><b>Key fact:</b> for a <b>real</b> matrix $A$, if $(\lambda,\mathbf v)$ is an eigenpair then so is $(\bar\lambda,\bar{\mathbf v})$. Compute one eigenvector, conjugate it for the other. (Not true for complex matrices.)</p>
+<div class="ex"><b>Lecture 21 example.</b> $A=\begin{bmatrix}5&-2\\1&3\end{bmatrix}$: $\lambda^2-8\lambda+17=0\Rightarrow\lambda=\frac{8\pm\sqrt{64-68}}{2}=4\pm i$.<br>
+$\lambda=4-i$: $A-(4-i)I=\begin{bmatrix}1+i&-2\\1&-1+i\end{bmatrix}$. Row 1: $(1+i)z_1-2z_2=0$. Take $z_1=2$: $z_2=1+i$. So $\mathbf v=\begin{bmatrix}2\\1+i\end{bmatrix}$, and for $\bar\lambda=4+i$: $\bar{\mathbf v}=\begin{bmatrix}2\\1-i\end{bmatrix}$.<br>
+Check: $A\mathbf v=(10-2-2i,\ 2+3+3i)=(8-2i,\ 5+3i)$ and $(4-i)\mathbf v=(8-2i,\ 4+3i-i^2)=(8-2i,\ 5+3i)$ ✓</div>
+<h4>Diagonalization</h4>
+<p>$A$ ($n\times n$) is <b>diagonalizable</b> if $A=PDP^{-1}$ with $P$ invertible and $D$ diagonal.</p>
+<p><b>Theorem:</b> this happens exactly when $P=[\mathbf v_1\ \cdots\ \mathbf v_n]$ has $n$ <b>linearly independent eigenvectors</b> as columns and $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ has the matching eigenvalues <b>in the same order</b>.</p>
+<p><b>Recipe:</b> (1) eigenvalues from $\det(A-\lambda I)=0$; (2) a basis of each eigenspace; (3) if you have $n$ in total, put them in $P$ and their eigenvalues in $D$; (4) $P^{-1}$ if asked. If some eigenspace is too small (g.m. < a.m.), $A$ is <b>not diagonalizable</b>. $n$ distinct eigenvalues ⇒ always diagonalizable.</p>
+<p><b>Why bother: high powers.</b> $A^k=(PDP^{-1})(PDP^{-1})\cdots=PD^kP^{-1}$ because each $P^{-1}P=I$ cancels, and $D^k$ just raises the diagonal entries to the $k$.</p>
+<div class="ex"><b>Lecture 21 example.</b> $A=\begin{bmatrix}11&-9\\12&-10\end{bmatrix}$: $A\begin{bmatrix}3\\4\end{bmatrix}=\begin{bmatrix}-3\\-4\end{bmatrix}=-1\begin{bmatrix}3\\4\end{bmatrix}$ and $A\begin{bmatrix}1\\1\end{bmatrix}=2\begin{bmatrix}1\\1\end{bmatrix}$. So $P=\begin{bmatrix}3&1\\4&1\end{bmatrix}$, $D=\begin{bmatrix}-1&0\\0&2\end{bmatrix}$, $P^{-1}=\begin{bmatrix}-1&1\\4&-3\end{bmatrix}$.
+$$A^{10}=P\begin{bmatrix}1&0\\0&1024\end{bmatrix}P^{-1}=\begin{bmatrix}-3+4\cdot2^{10}&3-3\cdot2^{10}\\-4+4\cdot2^{10}&4-3\cdot2^{10}\end{bmatrix}=\begin{bmatrix}4093&-3069\\4092&-3068\end{bmatrix}$$</div>
+<div class="ex"><b>Not diagonalizable.</b> $A=\begin{bmatrix}1&3\\0&1\end{bmatrix}$: only $\lambda=1$ (a.m. 2), $E_1=\operatorname{Span}\{(1,0)\}$ (g.m. 1). Two independent eigenvectors can't be found.</div>
+<div class="trap"><b>Traps.</b> Column $j$ of $P$ must match the $j$-th diagonal entry of $D$. $P$ must be invertible (independent columns). $A^k=PD^kP^{-1}$, not $P^kD^kP^{-k}$.</div>
+<div class="quick"><b>Write-down marks:</b> the conjugate eigenpair; "3 distinct eigenvalues ⇒ diagonalizable"; $A^k=PD^kP^{-1}$; eigenvalues of a rotation are complex.</div>`,
+ slides:[
+  {t:"Complex eigenvalues", b:[R`Negative discriminant ⇒ $\lambda=a\pm bi$`,R`Same method; for 2×2 use one row of $A-\lambda I$`,R`Real $A$: $(\lambda,\mathbf v)\Rightarrow(\bar\lambda,\bar{\mathbf v})$`]},
+  {t:"Diagonalization", b:[R`$A=PDP^{-1}$; $P$ = independent eigenvectors, $D$ = eigenvalues in order`,R`Need $n$ independent eigenvectors (g.m. = a.m. for all)`,R`$A^k=PD^kP^{-1}$`]}
+ ],
+ cards:[
+  [R`Eigenvalues of $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$`,R`$\pm i$ (from $\lambda^2+1=0$).`],
+  [R`Conjugate of $\mathbf z=\mathbf x+i\mathbf y$`,R`$\bar{\mathbf z}=\mathbf x-i\mathbf y$.`],
+  [R`Real $A$ has eigenpair $(3+2i,\mathbf v)$. Another one?`,R`$(3-2i,\bar{\mathbf v})$.`],
+  [R`Diagonalizable means…`,R`$A=PDP^{-1}$ with $P$ invertible and $D$ diagonal.`],
+  [R`Columns of $P$ and entries of $D$`,R`$P$: $n$ linearly independent eigenvectors; $D$: their eigenvalues in the same order.`],
+  [R`When is $A$ not diagonalizable?`,R`When it has fewer than $n$ independent eigenvectors (some g.m. < a.m.).`],
+  [R`$n$ distinct eigenvalues implies…`,R`$A$ is diagonalizable.`],
+  [R`$A^k$ using diagonalization`,R`$PD^kP^{-1}$.`]
+ ]
+}
+];
+
+</script>
+<script>
+/* ---- practice.js ---- */
+/* ENGR1180 exam deck: slides framing, MCQs, working problems, mock paper, cheat sheet */
+const INTRO_SLIDES = [
+ {t:"ENGR1180 Final: the plan", b:[R`2 hours · closed book · scientific calculator`,R`Question 1, 2 and 3, each with Parts A, B and C`,R`13 topics from Lectures 1–16, 19 (slides 42+), 20, 21`]},
+ {t:"Where the easy marks are", b:[R`Your lecturer: the "just write down the answer" questions are close to, or over, half the marks`,R`Learn the instant facts: sizes, pivot rules, 2×2 inverse, rotation matrix, triangular eigenvalues`,R`Do every Part A first, then return to the long working`]},
+ {t:"What you can skip", b:[R`Lecture 17: orthogonal transformations & determinant intro`,R`Lecture 18: determinants, row operations & invertibility`,R`Lecture 22: diagonalizability & similarity · Lecture 19 slides 1–41`,R`You still need $ad-bc$ and a 3×3 expansion for $\det(A-\lambda I)$`]}
+];
+const END_SLIDES = [
+ {t:"The one idea behind half the course", b:[R`Row reduce, then count pivots`,R`Pivot in every column: independent · unique · injective · nullity 0`,R`Pivot in every row: spans · always consistent · surjective`,R`Both (square): invertible · $A\sim I$ · 0 is not an eigenvalue`]},
+ {t:"Exam-day checklist", b:[R`Check sizes before multiplying`,R`Check answers: plug solutions back in, dot your GS vectors, test $A\mathbf v=\lambda\mathbf v$`,R`Write eigenspaces as Spans and LS lines as equations`,R`Show the row operations you used ($R_2\to R_2-2R_1$)`]}
+];
+
+const MCQ = [
+ {t:"t1",q:R`$\|(2,-1,2)\|=$`,o:["3","5",R`$\sqrt5$`,"9"],a:0,e:R`$\sqrt{4+1+4}=\sqrt9=3$.`},
+ {t:"t1",q:R`$\mathbf u=(1,2,-1)$ and $\mathbf v=(3,-1,1)$ are:`,o:["parallel","orthogonal",R`at $60^\circ$`,"none of these"],a:1,e:R`$\mathbf u\cdot\mathbf v=3-2-1=0$, so they are orthogonal.`},
+ {t:"t1",q:R`Plane through $(2,1,-1)$ with normal $(1,-2,3)$:`,o:[R`$x_1-2x_2+3x_3=-3$`,R`$2x_1+x_2-x_3=-3$`,R`$x_1-2x_2+3x_3=3$`,R`$x_1-2x_2+3x_3=0$`],a:0,e:R`$c=\mathbf n\cdot P=2-2-3=-3$.`},
+ {t:"t1",q:R`$(1,0,0)\times(0,1,0)=$`,o:[R`$(0,0,1)$`,R`$(0,0,-1)$`,"0",R`$(1,1,0)$`],a:0,e:R`Using the formula: $(0\cdot0-0\cdot1,\ 0\cdot0-1\cdot0,\ 1\cdot1-0\cdot0)=(0,0,1)$.`},
+ {t:"t2",q:R`An echelon form contains the row $[0\ 0\ 0\,|\,5]$. The system has:`,o:["no solutions","exactly one solution","infinitely many solutions","it depends on the other rows"],a:0,e:R`That row reads $0=5$: inconsistent.`},
+ {t:"t2",q:R`A consistent system with 3 equations and 5 unknowns has:`,o:["exactly one solution","infinitely many solutions","no solutions","exactly two solutions"],a:1,e:R`At most 3 pivots for 5 variable columns, so at least 2 free variables.`},
+ {t:"t2",q:R`RREF $\left[\begin{array}{ccc|c}1&0&2&3\\0&1&-1&4\end{array}\right]$ gives:`,o:[R`$\mathbf x=(3,4,0)+s(-2,1,1)$`,R`$\mathbf x=(3,4,0)$ only`,R`$\mathbf x=(3,4,0)+s(2,-1,1)$`,"no solution"],a:0,e:R`$x_3=s$ free; $x_1=3-2s$, $x_2=4+s$.`},
+ {t:"t2",q:"Which is NOT an elementary row operation?",o:["swap two rows","multiply a row by 0","add 3 times a row to another","multiply a row by −2"],a:1,e:"Scaling must use a non-zero constant; multiplying by 0 destroys information."},
+ {t:"t3",q:R`A $4\times6$ matrix has 3 pivots. Its nullity is:`,o:["3","1","2","6"],a:0,e:R`Rank theorem: $3+\text{nullity}=6$.`},
+ {t:"t3",q:R`Any set of 4 vectors in $\mathbb R^3$ is:`,o:["linearly dependent","linearly independent","a basis","it depends"],a:0,e:"More vectors than entries: always dependent."},
+ {t:"t3",q:"A basis for Col(A) is given by:",o:["the pivot columns of the original A","the pivot columns of the echelon form","the non-zero rows of the echelon form","the free-variable columns"],a:0,e:"Row operations change the column space, so take columns from the original matrix."},
+ {t:"t3",q:R`A plane through the origin in $\mathbb R^3$ has dimension:`,o:["2","3","1","0"],a:0,e:"A basis needs two independent direction vectors."},
+ {t:"t4",q:R`With orthogonal basis $(1,1),(1,-1)$, the coordinates of $(5,3)$ are:`,o:[R`$(4,1)$`,R`$(8,2)$`,R`$(1,4)$`,R`$(5,3)$`],a:0,e:R`$c_1=\frac{8}{2}=4$, $c_2=\frac{2}{2}=1$.`},
+ {t:"t4",q:"An orthogonal set of non-zero vectors is always:",o:["linearly independent","orthonormal","a basis of Rⁿ","linearly dependent"],a:0,e:"Dotting the dependence relation with each vector forces every coefficient to 0."},
+ {t:"t4",q:R`$H=\operatorname{Span}\{(1,2,3)\}$. $\dim H^\perp=$`,o:["2","1","3","0"],a:0,e:R`$\dim H+\dim H^\perp=3$.`},
+ {t:"t5",q:R`$(AB)^T=$`,o:[R`$B^TA^T$`,R`$A^TB^T$`,R`$BA$`,R`$A^{-1}B^{-1}$`],a:0,e:"Transposing a product reverses the order."},
+ {t:"t5",q:R`If $A$ is $3\times2$, then $A^TA$ is:`,o:[R`$2\times2$`,R`$3\times3$`,R`$3\times2$`,"undefined"],a:0,e:R`$(2\times3)(3\times2)=2\times2$.`},
+ {t:"t5",q:"The least-squares error is 0 exactly when:",o:["Ax = b is consistent","A is square","b = 0","A has orthogonal columns"],a:0,e:R`Then $\mathbf b\in\operatorname{Col}(A)$, so $\hat{\mathbf b}=\mathbf b$.`},
+ {t:"t6",q:"The normal equation is:",o:[R`$A^TA\hat{\mathbf x}=A^T\mathbf b$`,R`$AA^T\hat{\mathbf x}=\mathbf b$`,R`$A\hat{\mathbf x}=A^T\mathbf b$`,R`$A^T\hat{\mathbf x}=\mathbf b$`],a:0,e:R`From $A^T(\mathbf b-A\hat{\mathbf x})=\mathbf 0$.`},
+ {t:"t6",q:R`Fitting $y=\beta_0+\beta_1x$ to 5 data points, the design matrix is:`,o:[R`$5\times2$`,R`$2\times5$`,R`$5\times5$`,R`$2\times2$`],a:0,e:"One row per data point, one column per parameter."},
+ {t:"t6",q:R`$A^TA$ is invertible exactly when:`,o:["the columns of A are independent","A is square","the rows of A are independent","b is in Col(A)"],a:0,e:"Then the least-squares solution is unique."},
+ {t:"t7",q:R`The elementary matrix swapping $R_1$ and $R_3$ (3×3) is:`,o:[R`$\begin{bmatrix}0&0&1\\0&1&0\\1&0&0\end{bmatrix}$`,R`$\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$`,R`$\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix}$`,R`$\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$`],a:0,e:R`Swap rows 1 and 3 of $I_3$.`},
+ {t:"t7",q:R`The inverse of the operation $R_2\to R_2+5R_1$ is:`,o:[R`$R_2\to R_2-5R_1$`,R`$R_2\to R_2+\tfrac15R_1$`,R`$R_1\to R_1-5R_2$`,R`$R_2\to-R_2$`],a:0,e:"Undo the addition by subtracting the same multiple."},
+ {t:"t7",q:R`$A$ is $2\times3$, $B$ is $3\times4$. Which is true?`,o:[R`$AB$ is $2\times4$; $BA$ undefined`,R`$AB$ is $3\times3$`,R`$BA$ is $3\times3$`,R`both are $2\times4$`],a:0,e:"Inner sizes must match: (2×3)(3×4) works, (3×4)(2×3) does not."},
+ {t:"t8",q:R`$\begin{bmatrix}4&7\\2&4\end{bmatrix}^{-1}=$`,o:[R`$\begin{bmatrix}2&-3.5\\-1&2\end{bmatrix}$`,R`$\begin{bmatrix}4&-7\\-2&4\end{bmatrix}$`,R`$\begin{bmatrix}2&3.5\\1&2\end{bmatrix}$`,"not invertible"],a:0,e:R`$\det=16-14=2$; $\tfrac12\begin{bmatrix}4&-7\\-2&4\end{bmatrix}$.`},
+ {t:"t8",q:"Which matrix is NOT invertible?",o:[R`$\begin{bmatrix}2&4\\1&2\end{bmatrix}$`,R`$\begin{bmatrix}1&2\\3&4\end{bmatrix}$`,R`$\begin{bmatrix}0&1\\1&0\end{bmatrix}$`,R`$\begin{bmatrix}3&0\\0&5\end{bmatrix}$`],a:0,e:R`$2\cdot2-4\cdot1=0$.`},
+ {t:"t8",q:R`$(AB)^{-1}=$`,o:[R`$B^{-1}A^{-1}$`,R`$A^{-1}B^{-1}$`,R`$(BA)^T$`,R`$A^{-1}B$`],a:0,e:"Reverse order, like putting on socks then shoes."},
+ {t:"t9",q:"Which transformation is linear?",o:[R`$T(x_1,x_2)=(x_1+x_2,\ 3x_1)$`,R`$T(x_1,x_2)=(x_1+1,\ x_2)$`,R`$T(x_1,x_2)=(x_1^2,\ x_2)$`,R`$T(x_1,x_2)=(|x_1|,\ x_2)$`],a:0,e:R`The others fail: $T(\mathbf 0)\neq\mathbf 0$, or squares/absolute values break scaling.`},
+ {t:"t9",q:R`$T$ linear, $T(\mathbf e_1)=(1,2)$, $T(\mathbf e_2)=(3,-1)$. $T(2,1)=$`,o:[R`$(5,3)$`,R`$(7,0)$`,R`$(2,1)$`,R`$(4,1)$`],a:0,e:R`$2(1,2)+1(3,-1)=(5,3)$.`},
+ {t:"t9",q:R`Rotation by $180^\circ$ has matrix:`,o:[R`$\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$`,R`$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$`,R`$\begin{bmatrix}1&0\\0&-1\end{bmatrix}$`,R`$\begin{bmatrix}0&1\\1&0\end{bmatrix}$`],a:0,e:R`$\cos\pi=-1$, $\sin\pi=0$.`},
+ {t:"t10",q:R`$T:\mathbb R^4\to\mathbb R^3$ can be:`,o:["surjective but never injective","injective but never surjective","both","neither, ever"],a:0,e:"4 columns, at most 3 pivots: some column has no pivot. All 3 rows can have pivots."},
+ {t:"t10",q:R`A $3\times3$ matrix with 3 pivots gives a $T$ that is:`,o:["injective and surjective (invertible)","injective only","surjective only","neither"],a:0,e:"Pivot in every row and every column."},
+ {t:"t10",q:"T is injective exactly when:",o:["Ax = 0 has only the trivial solution","Ax = b is consistent for all b","A is square","A has a zero row"],a:0,e:"No free variables = pivot in every column."},
+ {t:"t11",q:R`For $A=\begin{bmatrix}2&1\\0&3\end{bmatrix}$, which is an eigenvector?`,o:[R`$(1,0)$`,R`$(0,1)$`,R`$(1,-1)$`,R`$(2,1)$`],a:0,e:R`$A(1,0)=(2,0)=2(1,0)$.`},
+ {t:"t11",q:R`$\lambda$ is an eigenvalue of $A$ exactly when:`,o:[R`$A-\lambda I$ is not invertible`,R`$A-\lambda I$ is invertible`,R`$A\mathbf x=\lambda$`,R`$\det A=\lambda$`],a:0,e:R`Then $(A-\lambda I)\mathbf x=\mathbf 0$ has non-trivial solutions.`},
+ {t:"t11",q:"0 is an eigenvalue of A exactly when:",o:["A is not invertible","A is invertible","A is diagonal","A = 0"],a:0,e:R`$A\mathbf x=0\mathbf x=\mathbf 0$ has a non-zero solution.`},
+ {t:"t12",q:R`Eigenvalues of $\begin{bmatrix}2&1\\1&2\end{bmatrix}$:`,o:["1 and 3","2 and 2","0 and 4","−1 and 3"],a:0,e:R`$\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)$.`},
+ {t:"t12",q:"Which is always true?",o:["g.m. ≤ a.m.","a.m. ≤ g.m.","g.m. = a.m.","a.m. = n"],a:0,e:R`$1\le$ g.m. $\le$ a.m. $\le n$.`},
+ {t:"t12",q:R`The eigenspace $E_\lambda$ equals:`,o:[R`$\operatorname{Nul}(A-\lambda I)$`,R`$\operatorname{Col}(A-\lambda I)$`,R`$\operatorname{Nul}(A)$`,R`$\operatorname{Col}(A)$`],a:0,e:R`All solutions of $(A-\lambda I)\mathbf x=\mathbf 0$.`},
+ {t:"t13",q:R`Eigenvalues of $\begin{bmatrix}0&-2\\2&0\end{bmatrix}$:`,o:[R`$\pm2i$`,R`$\pm2$`,R`$\pm i$`,R`$2\pm i$`],a:0,e:R`$\lambda^2+4=0$.`},
+ {t:"t13",q:R`Real $A$ has eigenvalue $3-4i$ with eigenvector $(1,\,2+i)$. Then:`,o:[R`$3+4i$ has eigenvector $(1,\,2-i)$`,R`$3+4i$ has eigenvector $(1,\,2+i)$`,R`$-3+4i$ is an eigenvalue`,"nothing else can be said"],a:0,e:"Conjugate pairs for real matrices."},
+ {t:"t13",q:R`A $3\times3$ matrix with eigenvalues $1,2,5$ is:`,o:["diagonalizable","not diagonalizable","not invertible","impossible to tell"],a:0,e:"3 distinct eigenvalues give 3 independent eigenvectors."},
+ {t:"t13",q:R`If $A=PDP^{-1}$ then $A^5=$`,o:[R`$PD^5P^{-1}$`,R`$P^5D^5P^{-5}$`,R`$D^5$`,R`$5PDP^{-1}$`],a:0,e:R`Inner $P^{-1}P$ pairs cancel.`}
+];
+
+const PROBLEMS = [
+ {t:"t1",q:R`Find the plane through $P=(1,2,0)$, $Q=(3,1,1)$, $R=(0,1,2)$ and the area of triangle $PQR$.`,s:[R`$\overrightarrow{PQ}=(2,-1,1)$, $\overrightarrow{PR}=(-1,-1,2)$.`,R`$\overrightarrow{PQ}\times\overrightarrow{PR}=((-1)(2)-(1)(-1),\ (1)(-1)-(2)(2),\ (2)(-1)-(-1)(-1))=(-1,-5,-3)$. Use $\mathbf n=(1,5,3)$.`,R`$c=\mathbf n\cdot P=1+10+0=11$. Plane: $x_1+5x_2+3x_3=11$. Check $Q$: $3+5+3=11$ ✓, $R$: $0+5+6=11$ ✓.`,R`Area $=\tfrac12\|\mathbf n\|=\tfrac12\sqrt{1+25+9}=\tfrac{\sqrt{35}}{2}\approx2.96$.`]},
+ {t:"t2",q:R`Solve $x_1+2x_2+x_3=4,\ 2x_1+4x_2+3x_3=11,\ -x_1-2x_2+x_3=2$ in parametric vector form.`,s:[R`$\left[\begin{array}{ccc|c}1&2&1&4\\2&4&3&11\\-1&-2&1&2\end{array}\right]$; $R_2-2R_1$, $R_3+R_1$: $\left[\begin{array}{ccc|c}1&2&1&4\\0&0&1&3\\0&0&2&6\end{array}\right]$.`,R`$R_3-2R_2$: last row $[0\,0\,0|0]$, so consistent. Pivots in columns 1 and 3: $x_2=s$ is free.`,R`$x_3=3$, $x_1=4-2s-3=1-2s$.`,R`$\mathbf x=\begin{bmatrix}1\\0\\3\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\end{bmatrix}$. (If the last right-hand side were $-1$, you'd get $[0\,0\,0|-3]$: no solutions.)`]},
+ {t:"t3",q:R`$\mathbf v_1=(1,0,2)$, $\mathbf v_2=(2,1,3)$, $\mathbf v_3=(0,1,-1)$. (a) Is $\mathbf b=(4,1,8)$ in $\operatorname{Span}\{\mathbf v_1,\mathbf v_2\}$? (b) Is $\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}$ independent?`,s:[R`(a) Solve $c_1+2c_2=4,\ c_2=1,\ 2c_1+3c_2=8$. From the first two: $c_2=1$, $c_1=2$. Third: $4+3=7\neq8$. Inconsistent, so <b>no</b>.`,R`(Contrast: $\mathbf b=(4,1,7)$ is in the span, with $c_1=2,c_2=1$.)`,R`(b) Notice $\mathbf v_2-2\mathbf v_1=(0,1,-1)=\mathbf v_3$. So $2\mathbf v_1-\mathbf v_2+\mathbf v_3=\mathbf 0$ is a non-trivial dependence relation: <b>dependent</b>. Row reducing $[\mathbf v_1\ \mathbf v_2\ \mathbf v_3]$ also shows only 2 pivots.`]},
+ {t:"t4",q:R`Apply Gram–Schmidt to $\mathbf v_1=(1,1,0)$, $\mathbf v_2=(2,0,1)$, give an orthonormal basis of $H=\operatorname{Span}\{\mathbf v_1,\mathbf v_2\}$, and find $H^\perp$.`,s:[R`$\mathbf u_1=(1,1,0)$.`,R`$\mathbf u_2=(2,0,1)-\frac{2}{2}(1,1,0)=(1,-1,1)$. Check $\mathbf u_1\cdot\mathbf u_2=0$ ✓`,R`Orthonormal: $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt3}(1,-1,1)$.`,R`$H^\perp$: solve $x_1+x_2=0$, $2x_1+x_3=0$. Let $x_1=t$: $x_2=-t$, $x_3=-2t$. $H^\perp=\operatorname{Span}\{(1,-1,-2)\}$, dimension $3-2=1$ ✓`]},
+ {t:"t5",q:R`Find the least-squares solution and error of $A\mathbf x=\mathbf b$ with $A=\begin{bmatrix}1&1\\1&-1\\1&0\end{bmatrix}$, $\mathbf b=(2,0,4)$, by projection.`,s:[R`Columns $(1,1,1)$ and $(1,-1,0)$: dot product $1-1+0=0$, already orthogonal.`,R`$\hat{\mathbf b}=\frac{6}{3}(1,1,1)+\frac{2}{2}(1,-1,0)=(3,1,2)$.`,R`Solve $A\hat{\mathbf x}=(3,1,2)$: $\hat x_1=2$ (row 3), $\hat x_2=1$. Check row 1: $3$ ✓, row 2: $1$ ✓.`,R`Error: $\mathbf b-\hat{\mathbf b}=(-1,-1,2)$, $\|\cdot\|=\sqrt6\approx2.45$.`]},
+ {t:"t6",q:R`Use the normal equation to fit $y=\beta_0+\beta_1x$ to $(-1,0),(0,1),(1,3),(2,4)$.`,s:[R`$m=4$, $\sum x=2$, $\sum x^2=6$, $\sum y=8$, $\sum xy=0+0+3+8=11$.`,R`$X^TX=\begin{bmatrix}4&2\\2&6\end{bmatrix}$, $X^T\mathbf y=\begin{bmatrix}8\\11\end{bmatrix}$, $\det=20$.`,R`$\hat{\boldsymbol\beta}=\frac1{20}\begin{bmatrix}6&-2\\-2&4\end{bmatrix}\begin{bmatrix}8\\11\end{bmatrix}=\frac1{20}\begin{bmatrix}26\\28\end{bmatrix}=\begin{bmatrix}1.3\\1.4\end{bmatrix}$.`,R`Line: $y=1.3+1.4x$. Residuals $0.1,-0.3,0.3,-0.1$; error $=\sqrt{0.2}\approx0.447$.`]},
+ {t:"t7",q:R`Write $A^{-1}$ for $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ as a product of elementary matrices.`,s:[R`$R_2\to R_2-3R_1$: $E_1=\begin{bmatrix}1&0\\-3&1\end{bmatrix}$, giving $\begin{bmatrix}1&2\\0&-2\end{bmatrix}$.`,R`$R_2\to-\tfrac12R_2$: $E_2=\begin{bmatrix}1&0\\0&-1/2\end{bmatrix}$, giving $\begin{bmatrix}1&2\\0&1\end{bmatrix}$.`,R`$R_1\to R_1-2R_2$: $E_3=\begin{bmatrix}1&-2\\0&1\end{bmatrix}$, giving $I$.`,R`So $E_3E_2E_1A=I$ and $A^{-1}=E_3E_2E_1=\begin{bmatrix}-2&1\\3/2&-1/2\end{bmatrix}$, matching the 2×2 formula.`]},
+ {t:"t8",q:R`Find $A^{-1}$ for $A=\begin{bmatrix}1&1&0\\0&1&1\\1&0&1\end{bmatrix}$ and use it to solve $A\mathbf x=(2,3,1)$.`,s:[R`$[A|I]$; $R_3-R_1$: $[0\ {-1}\ 1\,|\,{-1}\ 0\ 1]$.`,R`$R_3+R_2$: $[0\ 0\ 2\,|\,{-1}\ 1\ 1]$; $R_3\div2$: $[0\ 0\ 1\,|\,-\tfrac12\ \tfrac12\ \tfrac12]$.`,R`$R_2-R_3$: $[0\ 1\ 0\,|\,\tfrac12\ \tfrac12\ -\tfrac12]$; $R_1-R_2$: $[1\ 0\ 0\,|\,\tfrac12\ -\tfrac12\ \tfrac12]$.`,R`$A^{-1}=\tfrac12\begin{bmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{bmatrix}$.`,R`$\mathbf x=A^{-1}(2,3,1)=\tfrac12(0,4,2)=(0,2,1)$. Check: $(0+2,\ 2+1,\ 0+1)=(2,3,1)$ ✓`]},
+ {t:"t9",q:R`(a) Find the standard matrix of "reflect in the $x_1$-axis, then rotate $90^\circ$ anticlockwise". (b) Describe it geometrically.`,s:[R`Reflection $F=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$, rotation $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$.`,R`First $F$, then $R$: matrix $RF=\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}1&0\\0&-1\end{bmatrix}=\begin{bmatrix}0&1\\1&0\end{bmatrix}$.`,R`This swaps $x_1$ and $x_2$: reflection in the line $x_2=x_1$. (Check: $\mathbf e_1\to\mathbf e_1\to\mathbf e_2$ ✓)`]},
+ {t:"t10",q:R`$T(\mathbf x)=A\mathbf x$ with $A=\begin{bmatrix}1&2\\2&4\\0&1\end{bmatrix}$. Is $T$ injective? Surjective? Give a vector not in the range if possible.`,s:[R`$[A|\mathbf y]$; $R_2-2R_1$: $[0\ 0\,|\,y_2-2y_1]$. Swap rows 2 and 3: $\left[\begin{array}{cc|c}1&2&y_1\\0&1&y_3\\0&0&y_2-2y_1\end{array}\right]$.`,R`Pivot in both columns ⇒ <b>injective</b>.`,R`Row 3 has no pivot ⇒ <b>not surjective</b>; consistent only if $y_2=2y_1$.`,R`E.g. $\mathbf y=(0,1,0)$ has no preimage.`]},
+ {t:"t11",q:R`$A=\begin{bmatrix}4&-2\\1&1\end{bmatrix}$. (a) Is $(2,1)$ an eigenvector? (b) Is 2 an eigenvalue? (c) Is 1?`,s:[R`(a) $A(2,1)=(8-2,\ 2+1)=(6,3)=3(2,1)$: yes, $\lambda=3$.`,R`(b) $A-2I=\begin{bmatrix}2&-2\\1&-1\end{bmatrix}\sim\begin{bmatrix}1&-1\\0&0\end{bmatrix}$: free variable ⇒ yes; eigenvector $(1,1)$.`,R`(c) $A-I=\begin{bmatrix}3&-2\\1&0\end{bmatrix}$: two pivots, only trivial solution ⇒ no.`,R`Consistent with $\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)$.`]},
+ {t:"t12",q:R`$A=\begin{bmatrix}2&0&0\\1&2&0\\0&0&3\end{bmatrix}$. Find eigenvalues, eigenspaces and multiplicities. Is it diagonalizable?`,s:[R`Lower triangular: $\lambda=2$ (a.m. 2), $\lambda=3$ (a.m. 1).`,R`$A-2I=\begin{bmatrix}0&0&0\\1&0&0\\0&0&1\end{bmatrix}$ ⇒ $x_1=0$, $x_3=0$, $x_2$ free ⇒ $E_2=\operatorname{Span}\{(0,1,0)\}$, g.m. 1.`,R`$A-3I=\begin{bmatrix}-1&0&0\\1&-1&0\\0&0&0\end{bmatrix}$ ⇒ $x_1=x_2=0$ ⇒ $E_3=\operatorname{Span}\{(0,0,1)\}$, g.m. 1.`,R`Only 2 independent eigenvectors (g.m.$(2)=1<2=$ a.m.) ⇒ <b>not diagonalizable</b>.`]},
+ {t:"t13",q:R`(a) Diagonalize $A=\begin{bmatrix}1&2\\2&1\end{bmatrix}$ and compute $A^5$. (b) Find the eigenvalues and an eigenvector of $B=\begin{bmatrix}1&-1\\1&1\end{bmatrix}$.`,s:[R`(a) $\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)$. $E_3$: $x_1=x_2$ ⇒ $(1,1)$; $E_{-1}$: $x_1=-x_2$ ⇒ $(1,-1)$.`,R`$P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$, $D=\begin{bmatrix}3&0\\0&-1\end{bmatrix}$, $P^{-1}=\tfrac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}$.`,R`$A^5=PD^5P^{-1}=\tfrac12\begin{bmatrix}243-1&243+1\\243+1&243-1\end{bmatrix}=\begin{bmatrix}121&122\\122&121\end{bmatrix}$.`,R`(b) $\lambda^2-2\lambda+2=0$ ⇒ $\lambda=1\pm i$. For $1+i$: $B-(1+i)I=\begin{bmatrix}-i&-1\\1&-i\end{bmatrix}$, row 2: $x_1=ix_2$ ⇒ $\mathbf v=(i,1)$. For $1-i$: $\bar{\mathbf v}=(-i,1)$.`]}
+];
+
+/* Mock paper in the exam's format. Marks are a suggested split. */
+const PAPER = [
+ {q:"Question 1", theme:"Vectors, linear systems, span & dimension", parts:[
+  {p:"A", m:6, quick:true, q:R`Write down the answers (no working needed).<br>(i) $\|\mathbf u\|$ and $\mathbf u\cdot\mathbf v$ for $\mathbf u=(1,2,2)$, $\mathbf v=(3,0,-4)$.<br>(ii) Is $\{(1,2),(2,4)\}$ linearly independent?<br>(iii) A $3\times5$ matrix has rank 3. State its nullity.<br>(iv) The plane through $P=(1,0,2)$ with normal $\mathbf n=(2,-1,3)$.`,
+   s:[R`(i) $\|\mathbf u\|=\sqrt{1+4+4}=3$; $\mathbf u\cdot\mathbf v=3+0-8=-5$. (Angle, if asked: $\cos\alpha=\frac{-5}{3\cdot5}=-\frac13$, $\alpha\approx109.5^\circ$.)`,R`(ii) No: $(2,4)=2(1,2)$, so one is a multiple of the other.`,R`(iii) Rank theorem: $3+\text{nullity}=5$, so nullity $=2$.`,R`(iv) $c=\mathbf n\cdot P=2+0+6=8$: $\ 2x_1-x_2+3x_3=8$.`]},
+  {p:"B", m:7, q:R`(i) Solve $x_1+2x_2-x_3=3,\ 2x_1+5x_2+x_3=9,\ x_1+3x_2+3x_3=7$ by row reduction.<br>(ii) For which $k$ does $x_1+2x_2=3,\ 2x_1+kx_2=6$ have infinitely many solutions? What happens otherwise?`,
+   s:[R`(i) $\left[\begin{array}{ccc|c}1&2&-1&3\\2&5&1&9\\1&3&3&7\end{array}\right]\xrightarrow[R_3-R_1]{R_2-2R_1}\left[\begin{array}{ccc|c}1&2&-1&3\\0&1&3&3\\0&1&4&4\end{array}\right]\xrightarrow{R_3-R_2}\left[\begin{array}{ccc|c}1&2&-1&3\\0&1&3&3\\0&0&1&1\end{array}\right]$`,R`Back-substitute: $x_3=1$; $x_2=3-3=0$; $x_1=3-0+1=4$. Solution $(4,0,1)$, unique (a pivot in every column).`,R`Check in all three equations: $4-1=3$ ✓, $8+1=9$ ✓, $4+3=7$ ✓`,R`(ii) $R_2-2R_1$: $[0\ \ k-4\,|\,0]$. If $k=4$ the row is $0=0$ and $x_2$ is free: infinitely many. If $k\neq4$: a pivot in each column, exactly one solution. (Never inconsistent, since the right side is 0.)`]},
+  {p:"C", m:7, q:R`$A=\begin{bmatrix}1&2&0&2\\2&4&1&7\\3&6&1&9\end{bmatrix}$. Find (i) a basis for Col(A) and Nul(A), (ii) rank and nullity, and verify the rank theorem, (iii) whether $\mathbf b=(1,3,4)$ lies in Col(A).`,
+   s:[R`$R_2-2R_1=(0,0,1,3)$, $R_3-3R_1=(0,0,1,3)$, then $R_3-R_2=\mathbf 0$: $\ \begin{bmatrix}1&2&0&2\\0&0&1&3\\0&0&0&0\end{bmatrix}$ (already RREF).`,R`Pivot columns 1 and 3 ⇒ Col(A) basis: $\{(1,2,3),(0,1,1)\}$ (columns of the original $A$).`,R`Free $x_2=s$, $x_4=t$: $x_3=-3t$, $x_1=-2s-2t$. $\mathbf x=s(-2,1,0,0)+t(-2,0,-3,1)$, so Nul(A) basis $\{(-2,1,0,0),(-2,0,-3,1)\}$.`,R`(ii) rank 2, nullity 2, and $2+2=4$ columns ✓`,R`(iii) $(1,3,4)=1\cdot(1,2,3)+1\cdot(0,1,1)$, so yes, $\mathbf b\in\operatorname{Col}(A)$.`]}
+ ]},
+ {q:"Question 2", theme:"Orthogonality, least squares, elementary & inverse matrices", parts:[
+  {p:"A", m:6, quick:true, q:R`Write down the answers.<br>(i) Is $\{(1,1,0),(1,-1,2),(-1,1,1)\}$ orthogonal? Orthonormal?<br>(ii) The $3\times3$ elementary matrix for $R_2\to R_2-3R_1$, and its inverse.<br>(iii) $\begin{bmatrix}2&1\\5&3\end{bmatrix}^{-1}$.<br>(iv) $(AB)^T$ in terms of $A^T,B^T$.`,
+   s:[R`(i) Dot products: $1-1+0=0$, $-1+1+0=0$, $-1-1+2=0$ ⇒ orthogonal. Not orthonormal: lengths $\sqrt2,\sqrt6,\sqrt3$.`,R`(ii) $E=\begin{bmatrix}1&0&0\\-3&1&0\\0&0&1\end{bmatrix}$, $E^{-1}=\begin{bmatrix}1&0&0\\3&1&0\\0&0&1\end{bmatrix}$.`,R`(iii) $\det=6-5=1$: $\begin{bmatrix}3&-1\\-5&2\end{bmatrix}$.`,R`(iv) $B^TA^T$.`]},
+  {p:"B", m:7, q:R`$H=\operatorname{Span}\{\mathbf v_1,\mathbf v_2\}$ with $\mathbf v_1=(1,1,0)$, $\mathbf v_2=(1,0,1)$.<br>(i) Use Gram–Schmidt to find an orthogonal basis of $H$. (ii) Find $H^\perp$. (iii) Find the projection of $\mathbf x=(1,2,3)$ onto $H$.`,
+   s:[R`(i) $\mathbf u_1=(1,1,0)$; $\mathbf u_2=(1,0,1)-\frac12(1,1,0)=(\frac12,-\frac12,1)$, scaled to $(1,-1,2)$. Check $1-1+0=0$ ✓`,R`(ii) Solve $x_1+x_2=0$, $x_1+x_3=0$: $x_1=t$, $x_2=-t$, $x_3=-t$. $H^\perp=\operatorname{Span}\{(1,-1,-1)\}$.`,R`(iii) $\frac{\mathbf x\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}=\frac32$, $\frac{\mathbf x\cdot\mathbf u_2}{\mathbf u_2\cdot\mathbf u_2}=\frac{1-2+6}{6}=\frac56$.`,R`$\operatorname{proj}_H\mathbf x=\frac32(1,1,0)+\frac56(1,-1,2)=(\frac73,\frac23,\frac53)$.`,R`Check: $\mathbf x-\operatorname{proj}=(-\frac43,\frac43,\frac43)=-\frac43(1,-1,-1)\in H^\perp$ ✓`]},
+  {p:"C", m:7, q:R`Fit a least-squares line $y=\beta_0+\beta_1x$ to $(0,1),(1,2),(2,2),(3,4)$ using the normal equation. State the design matrix and the least-squares error.`,
+   s:[R`$X=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\end{bmatrix}$, $\mathbf y=(1,2,2,4)$.`,R`$X^TX=\begin{bmatrix}4&6\\6&14\end{bmatrix}$, $X^T\mathbf y=\begin{bmatrix}9\\18\end{bmatrix}$ (since $0+2+4+12=18$).`,R`$\det=56-36=20$: $\hat{\boldsymbol\beta}=\frac1{20}\begin{bmatrix}14&-6\\-6&4\end{bmatrix}\begin{bmatrix}9\\18\end{bmatrix}=\frac1{20}\begin{bmatrix}18\\18\end{bmatrix}=\begin{bmatrix}0.9\\0.9\end{bmatrix}$.`,R`Line: $y=0.9+0.9x$.`,R`Predictions $0.9,1.8,2.7,3.6$; residuals $0.1,0.2,-0.7,0.4$; sum of squares $0.70$; error $\sqrt{0.7}\approx0.837$.`]}
+ ]},
+ {q:"Question 3", theme:"Linear transformations, eigenvalues & diagonalization", parts:[
+  {p:"A", m:6, quick:true, q:R`Write down the answers.<br>(i) The standard matrix of rotation by $90^\circ$ anticlockwise.<br>(ii) Can a linear $T:\mathbb R^3\to\mathbb R^2$ be injective?<br>(iii) The eigenvalues of $\begin{bmatrix}2&5\\0&-3\end{bmatrix}$.<br>(iv) A real $2\times2$ matrix has eigenvalue $3+2i$ with eigenvector $\mathbf v$. Give another eigenpair.`,
+   s:[R`(i) $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$.`,R`(ii) No: 3 columns, at most 2 pivots.`,R`(iii) $2$ and $-3$ (triangular).`,R`(iv) $(3-2i,\ \bar{\mathbf v})$.`]},
+  {p:"B", m:7, q:R`$T(x_1,x_2,x_3)=(x_1+2x_2,\ x_2-x_3,\ x_1+3x_2-x_3)$.<br>(i) Find the standard matrix. (ii) Is $T$ injective? Surjective? (iii) Find a non-zero $\mathbf x$ with $T(\mathbf x)=\mathbf 0$ and a $\mathbf y$ outside the range. (iv) Is $S(x_1,x_2)=(x_1+1,x_2)$ linear?`,
+   s:[R`(i) $T(\mathbf e_1)=(1,0,1)$, $T(\mathbf e_2)=(2,1,3)$, $T(\mathbf e_3)=(0,-1,-1)$: $A=\begin{bmatrix}1&2&0\\0&1&-1\\1&3&-1\end{bmatrix}$.`,R`(ii) $R_3-R_1=(0,1,-1)$, then $R_3-R_2=\mathbf 0$: $\begin{bmatrix}1&2&0\\0&1&-1\\0&0&0\end{bmatrix}$. Column 3 and row 3 lack pivots: neither injective nor surjective.`,R`(iii) $x_3=t$, $x_2=t$, $x_1=-2t$: $\mathbf x=(-2,1,1)$. With $[A|\mathbf y]$ the last row becomes $[0\,0\,0\,|\,y_3-y_1-y_2]$, so $\mathbf y=(0,0,1)$ is not in the range.`,R`(iv) $S(\mathbf 0)=(1,0)\neq\mathbf 0$: not linear.`]},
+  {p:"C", m:7, q:R`(i) Diagonalize $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ and use it to find $A^3$. (ii) Find the eigenvalues of $B=\begin{bmatrix}1&-2\\1&3\end{bmatrix}$ and an eigenvector for each.`,
+   s:[R`(i) $\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)$.`,R`$\lambda=5$: $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$ ⇒ $x_1=x_2$ ⇒ $(1,1)$. $\lambda=2$: $\begin{bmatrix}2&1\\2&1\end{bmatrix}$ ⇒ $x_2=-2x_1$ ⇒ $(1,-2)$.`,R`$P=\begin{bmatrix}1&1\\1&-2\end{bmatrix}$, $D=\begin{bmatrix}5&0\\0&2\end{bmatrix}$, $P^{-1}=\frac13\begin{bmatrix}2&1\\1&-1\end{bmatrix}$. Check: $PDP^{-1}=\frac13\begin{bmatrix}12&3\\6&9\end{bmatrix}=A$ ✓`,R`$A^3=PD^3P^{-1}=\frac13\begin{bmatrix}125&8\\125&-16\end{bmatrix}\begin{bmatrix}2&1\\1&-1\end{bmatrix}=\frac13\begin{bmatrix}258&117\\234&141\end{bmatrix}=\begin{bmatrix}86&39\\78&47\end{bmatrix}$.`,R`(ii) $\lambda^2-4\lambda+5=0$ ⇒ $\lambda=\frac{4\pm\sqrt{-4}}{2}=2\pm i$.`,R`$\lambda=2-i$: $B-\lambda I=\begin{bmatrix}-1+i&-2\\1&1+i\end{bmatrix}$; row 2: $x_1=-(1+i)x_2$ ⇒ $\mathbf v=(-1-i,\ 1)$. For $2+i$: $\bar{\mathbf v}=(-1+i,\ 1)$.`]}
+ ]}
+];
+
+const CHEAT = [
+ {h:"Vectors, lines, planes", r:[
+  [R`Norm`,R`$\|\mathbf v\|=\sqrt{v_1^2+\dots+v_n^2}$`],[R`Vector between points`,R`$\overrightarrow{AB}=B-A$`],
+  [R`Dot product`,R`$\mathbf x\cdot\mathbf y=\sum x_iy_i=\|\mathbf x\|\|\mathbf y\|\cos\alpha$`],[R`Orthogonal`,R`$\mathbf x\cdot\mathbf y=0$`],
+  [R`Cross product`,R`$(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)$`],[R`Parallelogram area`,R`$\|\mathbf u\times\mathbf v\|$ (triangle: half)`],
+  [R`Line`,R`$\mathbf x=\mathbf p+t\mathbf u$`],[R`Plane`,R`$n_1x_1+n_2x_2+n_3x_3=\mathbf n\cdot P$`]]},
+ {h:"Systems and pivots", r:[
+  [R`$A\mathbf x$`,R`$x_1\mathbf a_1+\dots+x_k\mathbf a_k$`],[R`No solution`,R`row $[0\cdots0\,|\,c\neq0]$`],
+  [R`Unique`,R`consistent, pivot in every variable column`],[R`Infinitely many`,R`consistent with a free variable`],
+  [R`Pivot in every column`,R`independent · injective · nullity 0`],[R`Pivot in every row`,R`spans $\mathbb R^m$ · surjective · always consistent`]]},
+ {h:"Span, basis, dimension", r:[
+  [R`$\mathbf b\in$ Span?`,R`$[\mathbf v_1\cdots\mathbf v_k|\mathbf b]$ consistent`],[R`Col(A) basis`,R`pivot columns of original $A$`],
+  [R`Nul(A) basis`,R`vectors in parametric solution of $A\mathbf x=\mathbf 0$`],[R`Rank theorem`,R`rank + nullity = # columns`],
+  [R`Auto-dependent`,R`contains $\mathbf 0$; or $k>n$ vectors in $\mathbb R^n$`]]},
+ {h:"Orthogonality", r:[
+  [R`Coordinates (orth. basis)`,R`$c_i=\frac{\mathbf b_i\cdot\mathbf x}{\mathbf b_i\cdot\mathbf b_i}$`],[R`Projection on $\mathbf u$`,R`$\frac{\mathbf x\cdot\mathbf u}{\mathbf u\cdot\mathbf u}\mathbf u$`],
+  [R`$H^\perp$`,R`Nul of matrix with rows = spanning vectors; $\dim H+\dim H^\perp=n$`],
+  [R`Gram–Schmidt`,R`$\mathbf u_k=\mathbf v_k-\sum_{j<k}\frac{\mathbf v_k\cdot\mathbf u_j}{\mathbf u_j\cdot\mathbf u_j}\mathbf u_j$`]]},
+ {h:"Transpose and least squares", r:[
+  [R`Transpose rules`,R`$(AB)^T=B^TA^T$, $\ \mathbf x\cdot\mathbf y=\mathbf x^T\mathbf y$`],[R`LS by projection`,R`$\hat{\mathbf b}=\operatorname{proj}_{\operatorname{Col}A}\mathbf b$, solve $A\hat{\mathbf x}=\hat{\mathbf b}$`],
+  [R`Normal equation`,R`$A^TA\hat{\mathbf x}=A^T\mathbf b$`],[R`LS error`,R`$\|\mathbf b-A\hat{\mathbf x}\|$`],
+  [R`Line fit $X^TX$`,R`$\begin{bmatrix}m&\sum x\\\sum x&\sum x^2\end{bmatrix}$, $X^T\mathbf y=\begin{bmatrix}\sum y\\\sum xy\end{bmatrix}$`]]},
+ {h:"Matrices, elementary & inverse", r:[
+  [R`Product size`,R`$(m\times n)(n\times p)=m\times p$`],[R`Elementary matrix`,R`one row op on $I$; row op on $A$ = $EA$`],
+  [R`2×2 inverse`,R`$\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$`],[R`Inverse algorithm`,R`$[A|I]\sim[I|A^{-1}]$`],
+  [R`Inverse rules`,R`$(AB)^{-1}=B^{-1}A^{-1}$, $(A^T)^{-1}=(A^{-1})^T$`]]},
+ {h:"Linear transformations", r:[
+  [R`Linear`,R`$T(c\mathbf x)=cT(\mathbf x)$, $T(\mathbf x+\mathbf y)=T(\mathbf x)+T(\mathbf y)$; so $T(\mathbf 0)=\mathbf 0$`],
+  [R`Standard matrix`,R`$[T(\mathbf e_1)\cdots T(\mathbf e_n)]$, size $m\times n$`],[R`Rotation`,R`$\begin{bmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{bmatrix}$`],
+  [R`Composition`,R`first $T_1$ then $T_2$: $A_2A_1$`],[R`Inverse map`,R`matrix $A^{-1}$; $R_\alpha^{-1}=R_{-\alpha}$`]]},
+ {h:"Eigen-everything", r:[
+  [R`Definition`,R`$A\mathbf x=\lambda\mathbf x$, $\mathbf x\neq\mathbf 0$`],[R`Eigenvalues`,R`$\det(A-\lambda I)=0$; 2×2: $\lambda^2-(\operatorname{tr}A)\lambda+\det A$`],
+  [R`Eigenspace`,R`$E_\lambda=\operatorname{Nul}(A-\lambda I)$`],[R`Multiplicities`,R`$1\le$ g.m. $\le$ a.m. $\le n$`],
+  [R`Triangular`,R`eigenvalues on the diagonal`],[R`Complex (real $A$)`,R`$(\lambda,\mathbf v)\Rightarrow(\bar\lambda,\bar{\mathbf v})$`],
+  [R`Diagonalize`,R`$A=PDP^{-1}$, $P$ = eigenvectors, $D$ = eigenvalues, same order`],[R`Powers`,R`$A^k=PD^kP^{-1}$`]]}
+];
+const PITFALLS = [
+ R`Taking Col(A) basis vectors from the echelon form instead of the original matrix.`,
+ R`Writing $(AB)^T=A^TB^T$ or $(AB)^{-1}=A^{-1}B^{-1}$ (both reverse the order).`,
+ R`Swapping "injective ↔ columns" with "surjective ↔ rows".`,
+ R`Forgetting to subtract $\lambda$ only on the diagonal of $A-\lambda I$.`,
+ R`Mismatching the order of eigenvectors in $P$ and eigenvalues in $D$.`,
+ R`Using the coordinate/projection formula with a basis that is not orthogonal.`,
+ R`Dropping the column of 1s from the design matrix.`,
+ R`Writing $T(\mathbf e_j)$ as a row of the standard matrix instead of a column.`
+];
+
+</script>
+<script>
+/* ---- pastpapers.js ---- */
+/* ENGR1180 exam deck: real past papers (ENGM1180, UWI Mona) */
+const PP1 = [
+ {q:"Question 1 (7 marks)", theme:"Vectors, planes and solving a system", parts:[
+  {p:"(i)", m:2, quick:true, q:R`The scalar triple product is $\mathbf u\cdot(\mathbf v\times\mathbf w)=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{vmatrix}$. Evaluate it for $\mathbf u=(1,1,-1)$, $\mathbf v=(2,3,-2)$, $\mathbf w=(4,5,-4)$.`,
+   s:[R`<b>Idea.</b> You don't need determinant theory (Lectures 17–18, not tested): the definition is literally "cross product, then dot product", both from Lecture 1.`,
+    R`$\mathbf v\times\mathbf w=\big(v_2w_3-v_3w_2,\ v_3w_1-v_1w_3,\ v_1w_2-v_2w_1\big)=\big(3(-4)-(-2)5,\ (-2)4-2(-4),\ 2\cdot5-3\cdot4\big)=(-2,\,0,\,-2)$.`,
+    R`$\mathbf u\cdot(\mathbf v\times\mathbf w)=1(-2)+1(0)+(-1)(-2)=-2+0+2=0$.`,
+    R`<b>Meaning:</b> 0 means $\mathbf u,\mathbf v,\mathbf w$ lie in one plane (the box they span has no volume). Indeed $\mathbf w=2\mathbf u+\mathbf v$.`]},
+  {p:"(ii)", m:2, quick:true, q:R`$V$ is a plane in $\mathbb R^3$ containing $X=(x_1,x_2,x_3)$ and $P=(-1,0,1)$, with normal $\mathbf n=(1,2,3)$. Find its equation.`,
+   s:[R`<b>First principles:</b> $X$ is in the plane exactly when $\overrightarrow{PX}=X-P$ is perpendicular to $\mathbf n$, i.e. $\mathbf n\cdot(X-P)=0$.`,
+    R`$1(x_1+1)+2(x_2-0)+3(x_3-1)=0$.`,
+    R`Expand: $x_1+2x_2+3x_3=-1+0+3$, so $\boxed{x_1+2x_2+3x_3=2}$. (Shortcut: $c=\mathbf n\cdot P=2$.)`]},
+  {p:"(iii)", m:3, q:R`Forces in a framework satisfy $1.4F_1+2.8F_2+2.8F_3=5.6,\ 4.2F_1-1.4F_2+5.6F_3=35.0,\ 4.2F_1+2.8F_2-1.4F_3=-5.6$. Solve using elementary row operations.`,
+   s:[R`<b>Tidy first:</b> every coefficient is a multiple of 1.4, so divide each row by 1.4 (a legal ERO: non-zero scaling): $\left[\begin{array}{ccc|c}1&2&2&4\\3&-1&4&25\\3&2&-1&-4\end{array}\right]$.`,
+    R`$R_2\to R_2-3R_1$, $R_3\to R_3-3R_1$: $\left[\begin{array}{ccc|c}1&2&2&4\\0&-7&-2&13\\0&-4&-7&-16\end{array}\right]$.`,
+    R`$R_3\to7R_3-4R_2$ (avoids fractions): $[0\ \ 0\ \ -41\,|\,-164]$, so $F_3=4$.`,
+    R`Row 2: $-7F_2-2(4)=13\Rightarrow F_2=-3$. Row 1: $F_1=4-2(-3)-2(4)=2$.`,
+    R`$\boxed{F_1=2,\ F_2=-3,\ F_3=4}$. Check eq. 2: $4.2(2)-1.4(-3)+5.6(4)=8.4+4.2+22.4=35$ ✓ (A negative force just means compression instead of tension.)`]}
+ ]},
+ {q:"Question 2 (19 marks)", theme:"Independence, span, basis, projection, Col/Nul", parts:[
+  {p:"(i) a", m:2, quick:true, q:R`What is meant by: $\mathcal B=\{\mathbf v_1,\dots,\mathbf v_m\}$ is a linearly independent set?`,
+   s:[R`The vector equation $c_1\mathbf v_1+c_2\mathbf v_2+\dots+c_m\mathbf v_m=\mathbf 0$ has <b>only the trivial solution</b> $c_1=c_2=\dots=c_m=0$.`,R`Equivalently: no vector in the set is a linear combination of the others.`]},
+  {p:"(i) b", m:2, quick:true, q:R`What is meant by: $\mathcal B$ spans the vector space $V$?`,
+   s:[R`Every vector in $V$ can be written as a linear combination of $\mathbf v_1,\dots,\mathbf v_m$: for each $\mathbf x\in V$ there are scalars with $\mathbf x=c_1\mathbf v_1+\dots+c_m\mathbf v_m$. That is, $\operatorname{Span}\mathcal B=V$.`]},
+  {p:"(i) c", m:1, quick:true, q:R`What is meant by: $\mathcal B$ is a basis for $V$?`,
+   s:[R`$\mathcal B$ is linearly independent <b>and</b> spans $V$.`]},
+  {p:"(ii) a", m:3, q:R`$\mathcal B=\{\mathbf b_1,\mathbf b_2\}$ is an orthogonal basis for a subspace $H$. Write $\mathbf x=\mathbf x_n+\mathbf p$ with $\mathbf p=\operatorname{proj}_H\mathbf x$ a linear combination of $\mathcal B$ and $\mathbf x_n$ orthogonal to $H$. Show $\operatorname{proj}_H\mathbf x=\frac{\mathbf x\cdot\mathbf b_1}{\mathbf b_1\cdot\mathbf b_1}\mathbf b_1+\frac{\mathbf x\cdot\mathbf b_2}{\mathbf b_2\cdot\mathbf b_2}\mathbf b_2$.`,
+   s:[R`Since $\mathbf p\in H=\operatorname{Span}\mathcal B$, write $\mathbf p=c_1\mathbf b_1+c_2\mathbf b_2$, so $\mathbf x=\mathbf x_n+c_1\mathbf b_1+c_2\mathbf b_2$.`,
+    R`Dot both sides with $\mathbf b_1$: $\mathbf x\cdot\mathbf b_1=\mathbf x_n\cdot\mathbf b_1+c_1\,\mathbf b_1\cdot\mathbf b_1+c_2\,\mathbf b_2\cdot\mathbf b_1$.`,
+    R`$\mathbf x_n\cdot\mathbf b_1=0$ ($\mathbf x_n\perp H$) and $\mathbf b_2\cdot\mathbf b_1=0$ (orthogonal basis). So $\mathbf x\cdot\mathbf b_1=c_1\,\mathbf b_1\cdot\mathbf b_1$, giving $c_1=\frac{\mathbf x\cdot\mathbf b_1}{\mathbf b_1\cdot\mathbf b_1}$ ($\mathbf b_1\neq\mathbf 0$).`,
+    R`The same with $\mathbf b_2$ gives $c_2=\frac{\mathbf x\cdot\mathbf b_2}{\mathbf b_2\cdot\mathbf b_2}$. Substituting into $\mathbf p=c_1\mathbf b_1+c_2\mathbf b_2$ gives the formula. ∎`]},
+  {p:"(ii) b", m:2, q:R`Find $\operatorname{proj}_H\mathbf x$ for $\mathbf x=(70,66,0,60)$, $\mathbf b_1=(1,-1,-2,0)$, $\mathbf b_2=(1,1,0,-2)$. (The paper says $\mathbb R^2$; these vectors are in $\mathbb R^4$.)`,
+   s:[R`Check orthogonality first: $\mathbf b_1\cdot\mathbf b_2=1-1+0+0=0$ ✓`,
+    R`$\mathbf x\cdot\mathbf b_1=70-66+0+0=4$, $\ \mathbf b_1\cdot\mathbf b_1=6$. $\quad\mathbf x\cdot\mathbf b_2=70+66+0-120=16$, $\ \mathbf b_2\cdot\mathbf b_2=6$.`,
+    R`$\operatorname{proj}_H\mathbf x=\tfrac46\mathbf b_1+\tfrac{16}{6}\mathbf b_2=\tfrac23(1,-1,-2,0)+\tfrac83(1,1,0,-2)=\left(\tfrac{10}{3},\,2,\,-\tfrac43,\,-\tfrac{16}{3}\right)$.`]},
+  {p:"(iii) a", m:4, q:R`$A=\begin{bmatrix}1&2&1&2&1\\1&2&2&1&2\\2&4&3&3&3\\0&0&1&-1&-1\end{bmatrix}$. Find a basis for the column space of $A$. (The "reduced" matrix printed in the paper repeats $A$; reduce it yourself.)`,
+   s:[R`$R_2-R_1$: $(0,0,1,-1,1)$; $\ R_3-2R_1$: $(0,0,1,-1,1)$; $\ R_4$ stays $(0,0,1,-1,-1)$.`,
+    R`$R_3-R_2$: $\mathbf 0$; $\ R_4-R_2$: $(0,0,0,0,-2)$. Reorder: $\begin{bmatrix}1&2&1&2&1\\0&0&1&-1&1\\0&0&0&0&-2\\0&0&0&0&0\end{bmatrix}$.`,
+    R`Pivots in columns 1, 3, 5. Basis for Col(A) = those columns of the <b>original</b> $A$: $\left\{\begin{bmatrix}1\\1\\2\\0\end{bmatrix},\begin{bmatrix}1\\2\\3\\1\end{bmatrix},\begin{bmatrix}1\\2\\3\\-1\end{bmatrix}\right\}$.`]},
+  {p:"(iii) b", m:1, quick:true, q:R`What is the rank of $A$?`,s:[R`3 (three pivot positions).`]},
+  {p:"(iii) c", m:3, q:R`Find a basis for the null space of $A$.`,
+   s:[R`Free variables: $x_2=s$, $x_4=t$ (pivotless columns 2 and 4).`,R`Row 3: $-2x_5=0\Rightarrow x_5=0$. Row 2: $x_3-x_4+x_5=0\Rightarrow x_3=t$. Row 1: $x_1=-2s-x_3-2x_4-x_5=-2s-3t$.`,
+    R`$\mathbf x=s(-2,1,0,0,0)+t(-3,0,1,1,0)$, so Nul(A) basis: $\{(-2,1,0,0,0),\,(-3,0,1,1,0)\}$. Check rank theorem: $3+2=5$ columns ✓`]},
+  {p:"(iii) d", m:1, q:R`For what $\mathbf b$ does $A\mathbf x=\mathbf b$ have a solution?`,
+   s:[R`Carry $\mathbf b$ through the same operations: after $R_2-R_1$ and $R_3-2R_1$, the operation $R_3-R_2$ turns the right side into $(b_3-2b_1)-(b_2-b_1)=b_3-b_1-b_2$, on an all-zero row.`,
+    R`Consistent exactly when that entry is 0: $\boxed{b_3=b_1+b_2}$. (Matches the $b_3-b_1-b_2$ printed in the paper.)`]}
+ ]},
+ {q:"Question 3 (14 marks)", theme:"Eigenvalues and eigenspaces", parts:[
+  {p:"(i) a", m:2, q:R`$\mathbf x=(1,3)$ is an eigenvector of $A=\begin{bmatrix}1&-1\\6&-4\end{bmatrix}$ for eigenvalue $\lambda$. Show $A$ is non-singular and $\lambda\neq0$.`,
+   s:[R`$A\mathbf x=(1-3,\ 6-12)=(-2,-6)=-2\mathbf x$, so $\lambda=-2\neq0$.`,
+    R`Non-singular (invertible): $A\sim\begin{bmatrix}1&-1\\0&2\end{bmatrix}$ ($R_2-6R_1$) has a pivot in every row and column, so $A\sim I$. Equivalently $ad-bc=-4+6=2\neq0$, so $A^{-1}=\tfrac12\begin{bmatrix}-4&1\\-6&1\end{bmatrix}$ exists (Lecture 14).`]},
+  {p:"(i) b", m:2, q:R`Show that if $\lambda\neq0$ is an eigenvalue of a non-singular $A$, then $\frac1\lambda$ is an eigenvalue of $A^{-1}$.`,
+   s:[R`Start from $A\mathbf x=\lambda\mathbf x$ with $\mathbf x\neq\mathbf 0$.`,R`Multiply on the left by $A^{-1}$: $\mathbf x=\lambda A^{-1}\mathbf x$.`,R`Divide by $\lambda\neq0$: $A^{-1}\mathbf x=\frac1\lambda\mathbf x$, and $\mathbf x\neq\mathbf 0$, so $\frac1\lambda$ is an eigenvalue of $A^{-1}$ (same eigenvector). ∎`]},
+  {p:"(ii) a", m:2, quick:true, q:R`$A=\begin{bmatrix}2&1&-2\\1&2&2\\-2&2&-1\end{bmatrix}$, $\mathbf v=(1,1,0)$. Show $\mathbf v$ is an eigenvector and state its eigenvalue.`,
+   s:[R`$A\mathbf v=(2+1,\ 1+2,\ -2+2)=(3,3,0)=3\mathbf v$ and $\mathbf v\neq\mathbf 0$, so yes, with $\lambda=3$.`]},
+  {p:"(ii) b", m:4, q:R`Find a basis for the eigenspace for this eigenvalue.`,
+   s:[R`$E_3=\operatorname{Nul}(A-3I)$, $A-3I=\begin{bmatrix}-1&1&-2\\1&-1&2\\-2&2&-4\end{bmatrix}$.`,
+    R`$R_2+R_1$ and $R_3-2R_1$ give zero rows: one equation $-x_1+x_2-2x_3=0$, i.e. $x_1=x_2-2x_3$.`,
+    R`Free $x_2=s$, $x_3=t$: $\mathbf x=s(1,1,0)+t(-2,0,1)$.`,
+    R`Basis $\{(1,1,0),(-2,0,1)\}$, so $\dim E_3=2$. Check: $A(-2,0,1)=(-6,0,3)=3(-2,0,1)$ ✓`]},
+  {p:"(iii)", m:4, flag:true, q:R`Use $A=\begin{bmatrix}5&2\\-1&3\end{bmatrix}$ to demonstrate the Cayley–Hamilton theorem and use it to find $A^{-1}$.`,
+   s:[R`<b>Not examinable for you:</b> Cayley–Hamilton is taught only in Lecture 22, which your lecturer excluded. Skip it in revision.`,
+    R`The part you can still score with tested material is $A^{-1}$ (Lecture 14): $ad-bc=15+2=17$, so $A^{-1}=\frac1{17}\begin{bmatrix}3&-2\\1&5\end{bmatrix}$.`,
+    R`Check: $AA^{-1}=\frac1{17}\begin{bmatrix}15+2&-10+10\\-3+3&2+15\end{bmatrix}=I$ ✓`]}
+ ]}
+];
+
+/* July 2025 Q2 & Q4 etc. become practice; excluded items listed for transparency */
+const PP_SKIPPED = [
+ "Cramer's rule and LU decomposition (Dec 2022 Q2, Jul 2023 Q2(i)): determinant methods, Lectures 17–18",
+ "Determinant row-operation proof and 4×4 determinant (Dec 2023 Q1(i)): Lecture 18",
+ "Cayley–Hamilton theorem (Dec 2022 Q3(iv), Dec 2024 Q3(iii)): Lecture 22",
+ "Complex numbers in polar form, De Moivre and Euler (Jul 2025 Q1): not in your Lectures 1–21 notes"
+];
+
+MCQ.push(
+ {t:"t1",src:"Dec 2024 Q1(i)",q:R`$\mathbf u\cdot(\mathbf v\times\mathbf w)=0$ for non-zero vectors tells you that:`,o:["u, v, w lie in one plane","u, v, w are mutually orthogonal","u is parallel to v","v × w = 0"],a:0,e:R`The triple product is the volume of the box they span; zero volume means coplanar (e.g. $\mathbf w=2\mathbf u+\mathbf v$ in Dec 2024).`},
+ {t:"t1",src:"Jul 2023 Q2(ii)",q:R`$(-1,-1)$, $(5,x)$, $(8,11)$ are collinear. $x=$`,o:["7","5","8","11"],a:0,e:R`$(6,x+1)$ must be parallel to $(9,12)$: $(6,x+1)=\tfrac23(9,12)=(6,8)$, so $x=7$.`},
+ {t:"t1",src:"Dec 2022 Q1(i)b",q:R`Line through $(2,3)$ perpendicular to $\mathbf x=(1,1)+t(-1,2)$:`,o:[R`$-x_1+2x_2=4$`,R`$2x_1+x_2=7$`,R`$-x_1+2x_2=0$`,R`$x_1+2x_2=8$`],a:0,e:R`The old direction $(-1,2)$ is the new line's normal: $c=-2+6=4$.`},
+ {t:"t2",src:"Jul 2023 Q2(iii)",q:R`$x+y+z=6,\ x+2y+3z=10,\ x+2y+wz=\eta$ has infinitely many solutions when:`,o:[R`$w=3,\ \eta=10$`,R`$w=3,\ \eta\neq10$`,R`$w\neq3$`,R`$\eta=0$`],a:0,e:R`Reduction gives last row $[0\ 0\ w-3\,|\,\eta-10]$: zero row (free variable) needs $w=3$ and $\eta=10$; $w=3,\eta\neq10$ is inconsistent.`},
+ {t:"t3",src:"Jul 2025 Q2(i)",q:R`Is $\{(0,0,1),(0,2,3),(0,1,0)\}$ a basis for $\mathbb R^3$?`,o:["No: dependent, and can't reach vectors with x₁ ≠ 0","Yes: three vectors in R³","Yes: none is a multiple of another","No: it contains the zero vector"],a:0,e:R`$(0,2,3)=3(0,0,1)+2(0,1,0)$, and every combination has first entry 0, so $(1,0,0)$ is not spanned.`},
+ {t:"t3",src:"Dec 2023 Q2(ii)",q:R`Coordinates of $p(t)=8t^2+t+3$ in the ordered standard basis $\{1,t,t^2\}$:`,o:[R`$(3,1,8)$`,R`$(8,1,3)$`,R`$(5,-2,3)$`,R`$(1,1,8)$`],a:0,e:"Order matters: constant term first, then t, then t²."},
+ {t:"t8",src:"Jul 2023 Q1(i)",q:R`$A=\begin{bmatrix}1&2\\1&3\end{bmatrix}$, $B=\begin{bmatrix}3&2\\2&2\end{bmatrix}$. $(AB)^{-1}=$`,o:[R`$\begin{bmatrix}4&-3\\-4.5&3.5\end{bmatrix}$`,R`$\begin{bmatrix}8&-6\\-9&7\end{bmatrix}$`,R`$\begin{bmatrix}7&6\\9&8\end{bmatrix}$`,R`$\begin{bmatrix}3.5&-3\\-4.5&4\end{bmatrix}$`],a:0,e:R`$AB=\begin{bmatrix}7&6\\9&8\end{bmatrix}$, $\det=2$: $\tfrac12\begin{bmatrix}8&-6\\-9&7\end{bmatrix}$.`},
+ {t:"t13",src:"Dec 2022 Q3(iii)",q:R`$A=\begin{bmatrix}2&3\\-1&-2\end{bmatrix}$ has eigenvalues $1,-1$. Then $A^5=$`,o:[R`$A$`,R`$I$`,R`$-A$`,R`$5A$`],a:0,e:R`$A^5=PD^5P^{-1}$ and $D^5=\operatorname{diag}(1^5,(-1)^5)=D$, so $A^5=PDP^{-1}=A$.`},
+ {t:"t11",src:"Dec 2024 Q3(i)",q:R`If $A\mathbf x=\lambda\mathbf x$ and $A$ is invertible, then $A^{-1}\mathbf x=$`,o:[R`$\tfrac1\lambda\mathbf x$`,R`$\lambda\mathbf x$`,R`$-\lambda\mathbf x$`,R`$\mathbf x$`],a:0,e:R`Multiply $A\mathbf x=\lambda\mathbf x$ by $A^{-1}$ and divide by $\lambda\neq0$.`}
+);
+
+PROBLEMS.push(
+ {t:"t10",src:"Dec 2023 Q2(i)",q:R`$T:V_1\to V_2$ is a linear bijection. State what is meant by (a) $T$ is a linear transformation, (b) $T$ is injective, (c) $T$ is surjective.`,s:[R`(a) For all $\mathbf x,\mathbf y\in V_1$ and scalars $c$: $T(\mathbf x+\mathbf y)=T(\mathbf x)+T(\mathbf y)$ and $T(c\mathbf x)=cT(\mathbf x)$.`,R`(b) For every $\mathbf y\in V_2$, $T(\mathbf x)=\mathbf y$ has <b>at most one</b> solution (equivalently $T(\mathbf x_1)=T(\mathbf x_2)\Rightarrow\mathbf x_1=\mathbf x_2$).`,R`(c) For every $\mathbf y\in V_2$, $T(\mathbf x)=\mathbf y$ has <b>at least one</b> solution (the range is all of $V_2$).`,R`Exam tip: these definition questions recur every year and are pure write-down marks. Use the exact "at most one / at least one" wording.`]},
+ {t:"t3",src:"Dec 2023 Q1(ii)",q:R`$B=\begin{bmatrix}1&2&2&1\\1&1&1&1\\0&-1&-1&0\end{bmatrix}$. (a) Prove Nul(B) is a subspace of $\mathbb R^4$. (b) Find Nul(B) and a basis.`,s:[R`(a) Three checks. Zero: $B\mathbf 0=\mathbf 0$, so $\mathbf 0\in$ Nul(B). Sums: if $B\mathbf x=\mathbf 0$ and $B\mathbf y=\mathbf 0$ then $B(\mathbf x+\mathbf y)=B\mathbf x+B\mathbf y=\mathbf 0$. Scalars: $B(c\mathbf x)=cB\mathbf x=\mathbf 0$. So Nul(B) is a subspace. ∎`,R`(b) $R_2-R_1$: $(0,-1,-1,0)$; $R_3-R_2$: zero row. $-R_2$: $(0,1,1,0)$; $R_1-2R_2$: $(1,0,0,1)$. RREF $\begin{bmatrix}1&0&0&1\\0&1&1&0\\0&0&0&0\end{bmatrix}$.`,R`$x_3=s$, $x_4=t$ free: $x_1=-t$, $x_2=-s$. Nul(B) $=\{s(0,-1,1,0)+t(-1,0,0,1)\}$.`,R`Basis $\{(0,-1,1,0),(-1,0,0,1)\}$; nullity 2.`]},
+ {t:"t3",src:"Dec 2023 Q2(ii)",q:R`$B=\{1+t^2,\ 1+t,\ t+t^2\}$ is a basis of $P_2$. Find the coordinates of $p(t)=8t^2+t+3$ (a) in the standard basis $\{1,t,t^2\}$, (b) with respect to $B$.`,s:[R`<b>Idea:</b> a polynomial $a_0+a_1t+a_2t^2$ behaves like the vector $(a_0,a_1,a_2)$. (a) $(3,1,8)$.`,R`(b) Want $a(1+t^2)+b(1+t)+c(t+t^2)=3+t+8t^2$. Match coefficients: $a+b=3$, $b+c=1$, $a+c=8$.`,R`Add all three: $2(a+b+c)=12\Rightarrow a+b+c=6$. So $c=6-3=3$, $a=6-1=5$, $b=6-8=-2$.`,R`$[p]_B=(5,-2,3)$. Check: $5(1+t^2)-2(1+t)+3(t+t^2)=3+t+8t^2$ ✓`]},
+ {t:"t4",src:"Dec 2023 Q2(iii)",q:R`$G=\{\mathbf x_1,\mathbf x_2,\mathbf x_3,\mathbf x_4\}$ is orthogonal. (a) What does that mean? (b) Prove $G$ is linearly independent (assume non-zero vectors).`,s:[R`(a) $\mathbf x_i\cdot\mathbf x_j=0$ for all $i\neq j$.`,R`(b) Suppose $c_1\mathbf x_1+c_2\mathbf x_2+c_3\mathbf x_3+c_4\mathbf x_4=\mathbf 0$. Dot with $\mathbf x_1$: every cross term vanishes, leaving $c_1\,\mathbf x_1\cdot\mathbf x_1=0$.`,R`$\mathbf x_1\neq\mathbf 0$ so $\mathbf x_1\cdot\mathbf x_1=\|\mathbf x_1\|^2>0$, hence $c_1=0$. Repeat with $\mathbf x_2,\mathbf x_3,\mathbf x_4$.`,R`Only the trivial solution, so $G$ is linearly independent. ∎ (State the non-zero assumption: the paper asks you to state assumptions.)`]},
+ {t:"t5",src:"Dec 2023 Q3(i)",q:R`$A=\begin{bmatrix}2&3&-2\\2&2&0\\2&1&2\\0&1&-2\end{bmatrix}$, $\mathbf b=(0,-3,3,-3)$. Compute (i) the projection $\hat{\mathbf b}$ of $\mathbf b$ onto Col(A), (ii) the least-squares solution(s) of $A\mathbf x=\mathbf b$.`,s:[R`<b>Spot the trap:</b> $\mathbf a_3=2\mathbf a_1-2\mathbf a_2$ (check: last entries $0-2=-2$ ✓). So Col(A) $=\operatorname{Span}\{\mathbf a_1,\mathbf a_2\}$, rank 2, and "solution(s)" will be infinitely many.`,R`Gram–Schmidt: $\mathbf u_1=(2,2,2,0)$; $\mathbf u_2=(3,2,1,1)-\tfrac{12}{12}(2,2,2,0)=(1,0,-1,1)$.`,R`$\mathbf b\cdot\mathbf u_1=0-6+6+0=0$; $\mathbf b\cdot\mathbf u_2=0+0-3-3=-6$, $\mathbf u_2\cdot\mathbf u_2=3$. So $\hat{\mathbf b}=0\,\mathbf u_1-2\mathbf u_2=(-2,0,2,-2)$.`,R`Solve $A\hat{\mathbf x}=\hat{\mathbf b}$: notice $\hat{\mathbf b}=\mathbf a_3$, so $(0,0,1)$ works. Nul(A) is spanned by $(2,-2,-1)$ (from $2\mathbf a_1-2\mathbf a_2-\mathbf a_3=\mathbf 0$).`,R`All least-squares solutions: $\hat{\mathbf x}=(0,0,1)+s(2,-2,-1)$, $s\in\mathbb R$. Error $\|\mathbf b-\hat{\mathbf b}\|=\|(2,-3,1,-1)\|=\sqrt{15}$.`]},
+ {t:"t13",src:"Dec 2023 Q3(ii)",q:R`$A=\begin{bmatrix}1&3&0\\-4&9&0\\-6&9&3\end{bmatrix}$ has eigenvalues 3 and 7. (i) Find a basis for each eigenspace. (ii) Factor $A=R^{-1}DR$ with $D$ diagonal.`,s:[R`$A-3I=\begin{bmatrix}-2&3&0\\-4&6&0\\-6&9&0\end{bmatrix}$: all rows are multiples of $-2x_1+3x_2=0$. Free $x_2,x_3$: $E_3=\operatorname{Span}\{(3,2,0),(0,0,1)\}$.`,R`$A-7I=\begin{bmatrix}-6&3&0\\-4&2&0\\-6&9&-4\end{bmatrix}$: row 1 gives $x_2=2x_1$; row 3: $-6x_1+18x_1-4x_3=0\Rightarrow x_3=3x_1$. $E_7=\operatorname{Span}\{(1,2,3)\}$. Check $A(1,2,3)=(7,14,21)$ ✓`,R`Three independent eigenvectors ⇒ diagonalizable. $P=\begin{bmatrix}3&0&1\\2&0&2\\0&1&3\end{bmatrix}$, $D=\operatorname{diag}(3,3,7)$, $A=PDP^{-1}$.`,R`Matching $A=R^{-1}DR$ means $R=P^{-1}=\tfrac14\begin{bmatrix}2&-1&0\\6&-9&4\\-2&3&0\end{bmatrix}$ (and $R^{-1}=P$). <b>Trap:</b> the letter is on the other side, so read which matrix holds the eigenvectors.`]},
+ {t:"t12",src:"Jul 2023 Q1(ii)",q:R`$A=\begin{bmatrix}-5&2\\2&-2\end{bmatrix}$. Find the eigenvalues and eigenvectors.`,s:[R`$\det(A-\lambda I)=(-5-\lambda)(-2-\lambda)-4=\lambda^2+7\lambda+6=(\lambda+1)(\lambda+6)$.`,R`$\lambda=-1$: $A+I=\begin{bmatrix}-4&2\\2&-1\end{bmatrix}\Rightarrow x_2=2x_1$: eigenvector $(1,2)$.`,R`$\lambda=-6$: $A+6I=\begin{bmatrix}1&2\\2&4\end{bmatrix}\Rightarrow x_1=-2x_2$: eigenvector $(-2,1)$.`,R`Check: $A(1,2)=(-1,-2)$ ✓, $A(-2,1)=(12,-6)=-6(-2,1)$ ✓`]},
+ {t:"t2",src:"Jul 2023 Q2(iii)",q:R`$x+y+z=6,\ x+2y+3z=10,\ x+2y+wz=\eta$. (a) Show there is a unique solution if $w\neq3$ (any $\eta$). (b) When is there no solution / infinitely many?`,s:[R`$R_2-R_1$: $[0\ 1\ 2\,|\,4]$; $R_3-R_1$: $[0\ 1\ w-1\,|\,\eta-6]$; then $R_3-R_2$: $[0\ 0\ w-3\,|\,\eta-10]$.`,R`(a) If $w\neq3$ the third pivot exists: a pivot in every column, consistent, so exactly one solution for any $\eta$.`,R`(b) If $w=3$ the last row is $[0\ 0\ 0\,|\,\eta-10]$: no solution when $\eta\neq10$; infinitely many when $\eta=10$ ($z$ free).`]},
+ {t:"t1",src:"Jul 2023 Q3",q:R`(i) A plane is perpendicular to $\mathbf n$; $A$ (position $\mathbf a$) and $P$ (position $\mathbf r$) lie in it. Show $\mathbf r\cdot\mathbf n=\mathbf a\cdot\mathbf n$. (ii) Parallelogram $A(5,2,0)$, $B(2,6,1)$, $C(2,4,7)$, $D(5,0,6)$: find its area by vectors.`,s:[R`(i) Sketch: plane, normal $\mathbf n$ sticking out, points $A$, $P$ in the plane, arrows $\mathbf a$, $\mathbf r$ from $O$. $\overrightarrow{AP}=\mathbf r-\mathbf a$ lies in the plane, so it is perpendicular to $\mathbf n$: $(\mathbf r-\mathbf a)\cdot\mathbf n=0\Rightarrow\mathbf r\cdot\mathbf n=\mathbf a\cdot\mathbf n$. ∎`,R`(ii) $\overrightarrow{AB}=(-3,4,1)$, $\overrightarrow{AD}=(0,-2,6)$. (Check $B+\overrightarrow{AD}=(2,4,7)=C$ ✓)`,R`$\overrightarrow{AB}\times\overrightarrow{AD}=(4\cdot6-1(-2),\ 1\cdot0-(-3)6,\ (-3)(-2)-4\cdot0)=(26,18,6)$.`,R`Area $=\sqrt{676+324+36}=\sqrt{1036}=2\sqrt{259}\approx32.19$ square units.`]},
+ {t:"t1",src:"Dec 2022 Q1(i)",q:R`(a) Find the distance vector from $(1,-2)$ to the line $3x_1-2x_2=4$. (c) Find the area of triangle $A(0,1,2)$, $B(1,5,3)$, $C(2,3,1)$.`,s:[R`(a) Normal $\mathbf n=(3,-2)$. A point on the line: $Q=(0,-2)$ (since $0+4=4$). $\overrightarrow{PQ}=(-1,0)$.`,R`The shortest route is along $\mathbf n$: $D=\operatorname{proj}_{\mathbf n}\overrightarrow{PQ}=\frac{-3}{13}(3,-2)=\left(-\tfrac{9}{13},\tfrac{6}{13}\right)$, length $\tfrac{3}{\sqrt{13}}\approx0.832$. Check: $P+D=(\tfrac4{13},-\tfrac{20}{13})$ satisfies $\tfrac{12+40}{13}=4$ ✓`,R`(c) $\overrightarrow{AB}=(1,4,1)$, $\overrightarrow{AC}=(2,2,-1)$; cross product $=(-6,3,-6)$, length $9$.`,R`Area $=\tfrac12\cdot9=4.5$.`]},
+ {t:"t1",src:"Dec 2022 Q1(ii)",q:R`Plane $\pi$: $\mathbf r\cdot(2\mathbf i+3\mathbf j)=-6$; $P=2\mathbf i+\mathbf j+4\mathbf k$. (a) Line through $P$ normal to $\pi$. (b) Foot $Q$ of the perpendicular. (c) Sine of the angle between $OQ$ and $\pi$.`,s:[R`(a) Direction = normal $(2,3,0)$: $\mathbf r=(2,1,4)+t(2,3,0)$.`,R`(b) Substitute into the plane: $2(2+2t)+3(1+3t)=-6\Rightarrow13t=-13\Rightarrow t=-1$. $Q=(0,-2,4)$.`,R`(c) Angle with a plane: $\sin\theta=\dfrac{|\overrightarrow{OQ}\cdot\mathbf n|}{\|\overrightarrow{OQ}\|\|\mathbf n\|}=\dfrac{|0-6+0|}{\sqrt{20}\sqrt{13}}=\dfrac{3}{\sqrt{65}}\approx0.372$.`,R`<b>Trap:</b> the angle with a plane uses sine (it is $90^\circ$ minus the angle with the normal).`]},
+ {t:"t13",src:"Dec 2022 Q3(i)–(iii)",q:R`$A=\begin{bmatrix}2&3\\-1&-2\end{bmatrix}$. Find eigenvalues and eigenvectors, $P$ and $D$ with $P^{-1}AP=D$, then $A^5$.`,s:[R`$\lambda^2-(\operatorname{tr}A)\lambda+\det A=\lambda^2-0\lambda+(-4+3)=\lambda^2-1\Rightarrow\lambda=\pm1$.`,R`$\lambda=1$: $A-I=\begin{bmatrix}1&3\\-1&-3\end{bmatrix}\Rightarrow x_1=-3x_2$: $(-3,1)$. $\ \lambda=-1$: $A+I=\begin{bmatrix}3&3\\-1&-1\end{bmatrix}\Rightarrow(1,-1)$.`,R`$P=\begin{bmatrix}-3&1\\1&-1\end{bmatrix}$, $D=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$.`,R`$A^5=PD^5P^{-1}$ and $D^5=D$, so $A^5=A=\begin{bmatrix}2&3\\-1&-2\end{bmatrix}$. (Part (iv), Cayley–Hamilton, is Lecture 22: skip.)`]},
+ {t:"t3",src:"Jul 2025 Q2",q:R`(i) Is $\{(0,0,1),(0,2,3),(0,1,0)\}$ a basis for $\mathbb R^3$? (ii) $A=\begin{bmatrix}1&2&3\\2&4&6\\6&12&18\end{bmatrix}$: find Nul(A), Col(A) and the general solution of $A\mathbf x=(5,10,30)$ in terms of $s,t$.`,s:[R`(i) No. $(0,2,3)=3(0,0,1)+2(0,1,0)$, so the set is dependent; also every combination has first entry 0, so e.g. $(1,0,0)$ is not in the span.`,R`(ii) Rows 2 and 3 are $2\times$ and $6\times$ row 1: RREF is $[1\ 2\ 3]$ plus two zero rows. $x=-2y-3z$ with $y=s$, $z=t$.`,R`Nul(A) $=\operatorname{Span}\{(-2,1,0),(-3,0,1)\}$. Col(A) $=\operatorname{Span}\{(1,2,6)\}$ (only column 1 is a pivot column).`,R`The system reduces to $x+2y+3z=5$ (consistent, since $(5,10,30)=5(1,2,6)\in$ Col(A)). General solution $\mathbf x=(5,0,0)+s(-2,1,0)+t(-3,0,1)$: particular solution plus Nul(A).`]},
+ {t:"t13",src:"Jul 2025 Q4",q:R`$A=\begin{bmatrix}5&0&0\\3&4&0\\1&2&6\end{bmatrix}$. (a) Characteristic polynomial; (b) eigenvalues; (c) eigenvectors; (d) $P$ with $P^{-1}AP$ diagonal; (e) $D$.`,s:[R`(a) $A-\lambda I$ is lower triangular, so $\det(A-\lambda I)=(5-\lambda)(4-\lambda)(6-\lambda)=-\lambda^3+15\lambda^2-74\lambda+120$.`,R`(b) $\lambda=4,5,6$.`,R`(c) $\lambda=5$: $A-5I$ rows give $3x_1-x_2=0$ and $x_1+2x_2+x_3=0$ ⇒ $(1,3,-7)$. $\lambda=4$: $x_1=0$, $2x_2+2x_3=0$ ⇒ $(0,1,-1)$. $\lambda=6$: $x_1=x_2=0$ ⇒ $(0,0,1)$.`,R`(d) $P=\begin{bmatrix}1&0&0\\3&1&0\\-7&-1&1\end{bmatrix}$ (columns in the order 5, 4, 6). Distinct eigenvalues guarantee $P$ is invertible.`,R`(e) $D=\operatorname{diag}(5,4,6)$, in the same order as the columns of $P$.`]},
+ {t:"t4",src:"Jul 2025 Q3 (stretch)",q:R`$\{1,x\}$ is a basis for polynomials of degree ≤ 1 on $[0,1]$ with inner product $\langle u,v\rangle=\int_0^1uv\,dx$. Find an orthonormal basis by Gram–Schmidt.`,s:[R`<b>Stretch:</b> same Gram–Schmidt as Lecture 10, but the "dot product" is now an integral.`,R`$\mathbf u_1=1$, $\langle1,1\rangle=\int_0^11\,dx=1$, so $\mathbf e_1=1$.`,R`$\mathbf u_2=x-\frac{\langle x,1\rangle}{\langle1,1\rangle}1=x-\tfrac12$ (since $\int_0^1x\,dx=\tfrac12$).`,R`$\langle\mathbf u_2,\mathbf u_2\rangle=\int_0^1(x-\tfrac12)^2dx=\tfrac1{12}$, so $\mathbf e_2=\sqrt{12}(x-\tfrac12)=2\sqrt3\,(x-\tfrac12)$.`,R`Orthonormal basis: $\{1,\ 2\sqrt3(x-\tfrac12)\}$.`]}
+);
+
+/* Recurring exam traps → cheat sheet and guides */
+CHEAT.push({h:"Past-paper patterns (2022–2025)", r:[
+ [R`Definitions every year`,R`linear transformation, injective ("at most one"), surjective ("at least one"), independent, spans, basis, orthogonal`],
+ [R`Proof templates`,R`Subspace: $\mathbf 0$ in, closed under $+$ and scalars · Orthogonal ⇒ independent: dot with each $\mathbf x_i$ · $\frac1\lambda$ for $A^{-1}$: multiply by $A^{-1}$`],
+ [R`Col(A) vs Nul(A)`,R`Col: original pivot columns · Nul: parametric vectors · consistency condition from the zero row`],
+ [R`Least squares "solution(s)"`,R`dependent columns ⇒ infinitely many: $\hat{\mathbf x}=\mathbf p+\operatorname{Nul}(A)$`],
+ [R`$R^{-1}DR$ vs $PDP^{-1}$`,R`$R=P^{-1}$; eigenvectors are the columns of $P=R^{-1}$`],
+ [R`Angle with a plane`,R`$\sin\theta=\frac{|\mathbf v\cdot\mathbf n|}{\|\mathbf v\|\|\mathbf n\|}$ (sine, not cosine)`],
+ [R`Triple product`,R`$\mathbf u\cdot(\mathbf v\times\mathbf w)$: do the cross product first; 0 ⇒ coplanar`],
+ [R`Paper misprints`,R`Dec 2024 says $\mathbb R^2$ for 4-vectors and reprints $A$ as "reduced": state your assumption and carry on`]
+]});
+PITFALLS.push(
+ R`Writing a basis with dependent vectors (e.g. three vectors that all have first entry 0 can't be a basis of $\mathbb R^3$).`,
+ R`Assuming a least-squares problem has one answer when Col(A) has dependent columns.`,
+ R`Not stating assumptions (non-zero vectors, $\lambda\neq0$): UWI papers explicitly ask for them.`
+);
+const PPNOTE = {
+ t1:R`<h4>From past papers</h4><p>Every paper has a vector-geometry part: plane through a point with a normal (Dec 2024), distance vector from a point to a line via projection onto $\mathbf n$ (Dec 2022), triangle/parallelogram area by cross product (Dec 2022, Jul 2023), foot of a perpendicular by substituting the normal line into the plane (Dec 2022), and the triple product $\mathbf u\cdot(\mathbf v\times\mathbf w)$ (Dec 2024). Collinear points: the two difference vectors must be parallel (Jul 2023).</p><div class="trap">Angle between a line and a plane uses <b>sine</b>, because the formula with $\mathbf n$ measures the angle to the normal.</div>`,
+ t2:R`<h4>From past papers</h4><p>Parameter questions recur (Jul 2023): reduce with the letters left in, then read the last row $[0\ 0\ w-3\,|\,\eta-10]$. Unique ⇔ the pivot exists ($w\neq3$); none ⇔ $0=$ non-zero; infinitely many ⇔ $0=0$. Framework-force systems with decimals (Dec 2024, Jul 2023): divide by the common factor 1.4 first.</p>`,
+ t3:R`<h4>From past papers</h4><p>"What is meant by…" independent / spans / basis appear almost every year: write the definitions word for word. Subspace proofs (Dec 2023) use the three checks: zero vector, closed under addition, closed under scalars. "For what $\mathbf b$ is $A\mathbf x=\mathbf b$ consistent?" comes from the zero rows of $[A|\mathbf b]$ (Dec 2024). Polynomials can be treated as coordinate vectors $(a_0,a_1,a_2)$ (Dec 2023).</p>`,
+ t4:R`<h4>From past papers</h4><p>Two proofs recur: orthogonal ⇒ independent (Dec 2023) and the projection formula (Dec 2024). Both use the same move: <b>dot the equation with $\mathbf b_1$ and watch the cross terms vanish</b>. Always check the given basis really is orthogonal before using the formula.</p>`,
+ t5:R`<h4>From past papers</h4><p>Dec 2023 Q3(i) hid a dependent column: $\mathbf a_3=2\mathbf a_1-2\mathbf a_2$. Then the least-squares <i>solutions</i> are infinitely many: $\hat{\mathbf x}=$ particular $+\operatorname{Nul}(A)$. Check the rank of $A$ before using the normal equation.</p>`,
+ t10:R`<h4>From past papers</h4><p>Dec 2023 asked for the meanings of linear, injective and surjective for $T:V_1\to V_2$. Answer with "at most one solution" (injective) and "at least one solution" (surjective) for every $\mathbf y$.</p>`,
+ t11:R`<h4>From past papers</h4><p>Dec 2024: show $\mathbf x$ is an eigenvector by one multiplication; prove $\frac1\lambda$ is an eigenvalue of $A^{-1}$ by multiplying $A\mathbf x=\lambda\mathbf x$ by $A^{-1}$; show non-singular by pivots or $ad-bc\neq0$.</p>`,
+ t12:R`<h4>From past papers</h4><p>Eigenspace bases for 3×3 matrices (Dec 2023, Dec 2024) usually have a 2-dimensional eigenspace: expect one equation and two free variables. Triangular matrices (Jul 2025) give the characteristic polynomial as a product of diagonal terms.</p>`,
+ t13:R`<h4>From past papers</h4><p>Diagonalization appears in almost every paper, written as $PDP^{-1}$, $P^{-1}AP=D$, or $R^{-1}DR$ (then $R=P^{-1}$). When eigenvalues are $\pm1$, $D^{\text{odd}}=D$ so $A^5=A$ (Dec 2022). Cayley–Hamilton parts are Lecture 22: skip them.</p>`
+};
+TOPICS.forEach(t => { if(PPNOTE[t.id]) t.guide += PPNOTE[t.id]; });
+TOPICS.find(t=>t.id==='t10').cards.push([R`Injective vs surjective, in words`,R`Injective: at most one $\mathbf x$ for each $\mathbf y$. Surjective: at least one $\mathbf x$ for each $\mathbf y$.`]);
+TOPICS.find(t=>t.id==='t3').cards.push([R`How do you prove Nul(A) is a subspace?`,R`$A\mathbf 0=\mathbf 0$; $A(\mathbf x+\mathbf y)=A\mathbf x+A\mathbf y=\mathbf 0$; $A(c\mathbf x)=cA\mathbf x=\mathbf 0$.`],[R`Definition: $\mathcal B$ spans $V$`,R`Every vector in $V$ is a linear combination of the vectors in $\mathcal B$.`]);
+TOPICS.find(t=>t.id==='t13').cards.push([R`If $A=R^{-1}DR$, where are the eigenvectors?`,R`In the columns of $R^{-1}$ (i.e. $P=R^{-1}$).`]);
+TOPICS.find(t=>t.id==='t1').cards.push([R`Angle between a line (direction $\mathbf v$) and a plane (normal $\mathbf n$)`,R`$\sin\theta=\dfrac{|\mathbf v\cdot\mathbf n|}{\|\mathbf v\|\|\mathbf n\|}$`]);
+INTRO_SLIDES.push({t:"What five past papers keep asking", b:[R`Definitions: independent, spans, basis, linear, injective, surjective (write-down marks)`,R`Col(A), Nul(A), rank and "for which $\mathbf b$ is it consistent?"`,R`Projection / least squares and Gram–Schmidt proofs`,R`Eigenvectors, eigenspaces and diagonalization in every paper`]});
+
+</script>
+<script>
+/* ---- app.js ---- */
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('engr1180-'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('engr1180-'+k, JSON.stringify(v)); }catch(e){} }
+};
+const STATUS = {t1:"Reviewed",t2:"Reviewed",t3:"Reviewed",t4:"Reviewed"};
+const topicById = id => TOPICS.find(t => t.id === id);
+
+/* ---------- maths rendering ---------- */
+function tex(el){
+  if(window.renderMathInElement){
+    try{ renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); }catch(e){}
+  }
+}
+window.texReady = () => tex(app);
+
+/* ---------- speech ---------- */
+function mathWords(x){
+  let s = x;
+  const mat = (body, kind) => {
+    const rows = body.split(/\\\\/).map(r => r.split('&').map(c => c.replace(/\|/g,' bar ').trim()).join(', '));
+    return ' '+kind+' with rows: ' + rows.join('; next row: ') + '. ';
+  };
+  s = s.replace(/\\left\[\\begin\{array\}\{[^}]*\}([\s\S]*?)\\end\{array\}\\right\]/g,(m,b)=>mat(b,'the augmented matrix'));
+  s = s.replace(/\\begin\{bmatrix\}([\s\S]*?)\\end\{bmatrix\}/g,(m,b)=>{
+    const rows = b.split(/\\\\/);
+    if(rows.length>1 && rows.every(r=>!r.includes('&'))) return ' the column vector '+rows.map(r=>r.trim()).join(', ')+' ';
+    return mat(b,'the matrix');
+  });
+  s = s.replace(/\^\\circ/g,' degrees ');
+  for(let i=0;i<4;i++){ s = s.replace(/\\sqrt\{([^{}]*)\}/g,' root of $1, ').replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g,' $1 over $2 '); }
+  s = s.replace(/\\[dt]?frac(\d)(\d)/g,' $1 over $2 ').replace(/\\sqrt(\d+)/g,' root $1 ');
+  s = s.replace(/\\overrightarrow\{([^{}]*)\}/g,' vector $1 ');
+  s = s.replace(/\\hat\{([^{}]*)\}/g,' $1 hat ').replace(/\\bar\{([^{}]*)\}/g,' $1 bar ').replace(/\\bar\\lambda/g,' lambda bar ');
+  s = s.replace(/\\(mathbf|boldsymbol|operatorname|mathbb|text|boxed|mathrm)\s*\{?/g,' ');
+  s = s.replace(/\^T/g,' transpose ').replace(/\^\{-1\}/g,' inverse ').replace(/\^\{-k\}/g,' to the minus k ').replace(/\^2(?!\d)/g,' squared ').replace(/\^3(?!\d)/g,' cubed ').replace(/\^\{([^{}]*)\}/g,' to the power $1 ').replace(/\^(\w)/g,' to the $1 ');
+  s = s.replace(/_\{([^{}]*)\}/g,' $1 ').replace(/_(\w)/g,' $1 ');
+  const sym = {'\\|':' norm ','\\cdot':' dot ','\\times':' cross ','\\lambda':' lambda ','\\alpha':' alpha ','\\beta':' beta ','\\pi':' pi ','\\perp':' perp ','\\in':' in ','\\le':' at most ','\\ge':' at least ','\\neq':' not equal to ','\\Longrightarrow':' implies ','\\Rightarrow':' implies ','\\iff':' if and only if ','\\sim':' row reduces to ','\\to':' to ','\\rightarrow':' to ','\\pm':' plus or minus ','\\sum':' sum of ','\\cos':' cos ','\\sin':' sin ','\\det':' determinant of ','\\dots':' and so on ','\\cdots':' and so on ','\\ldots':' and so on ','\\vdots':' ','\\subseteq':' inside ','\\infty':' infinity ','\\quad':' ','\\left':' ','\\right':' ','\\,':' ','\\ ':' ','\\!':'','\\circ':' degrees '};
+  s = s.replace(/\\xrightarrow(\[[^\]]*\])?\{[^{}]*\}/g,' becomes ');
+  Object.keys(sym).sort((a,b)=>b.length-a.length).forEach(k => { s = s.split(k).join(sym[k]); });
+  s = s.replace(/\\[a-zA-Z]+/g,' ').replace(/[{}]/g,' ');
+  s = s.replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/-/g,' minus ').replace(/\|/g,' ');
+  return s;
+}
+function speechText(raw){
+  let s = String(raw);
+  s = s.replace(/\$\$([\s\S]*?)\$\$/g,(m,x)=>' '+mathWords(x)+'. ');
+  s = s.replace(/\$([^$]*?)\$/g,(m,x)=>' '+mathWords(x)+' ');
+  s = s.replace(/<br\s*\/?>/gi,'. ').replace(/<\/(li|p|h4|div)>/gi,'. ').replace(/<[^>]+>/g,' ');
+  s = s.replace(/&nbsp;/g,' ').replace(/&amp;/g,' and ').replace(/&lt;/g,' less than ').replace(/&gt;/g,' greater than ');
+  s = s.replace(/✓/g,' check. ').replace(/[⇒→]/g,' gives ').replace(/⇔/g,' if and only if ').replace(/×/g,' by ').replace(/−/g,' minus ').replace(/·/g,', ').replace(/…/g,'...');
+  return s.replace(/\s+([.,;:])/g,'$1').replace(/([.]\s*){2,}/g,'. ').replace(/\s+/g,' ').trim();
+}
+const synth = window.speechSynthesis;
+const say = { queue:[], label:'', onDone:null, paused:false, active:false };
+const st = $('#sState'), rateSel = $('#sRate'), voiceSel = $('#sVoice');
+rateSel.value = String(store.get('rate','1'));
+function loadVoices(){
+  if(!synth) return;
+  const vs = synth.getVoices().filter(v => /^en/i.test(v.lang));
+  const keep = store.get('voice','');
+  voiceSel.innerHTML = vs.length ? vs.map(v => `<option value="${v.name.replace(/"/g,'&quot;')}">${v.name.replace(/</g,'&lt;')} (${v.lang})</option>`).join('') : '<option value="">Default voice</option>';
+  if(keep && vs.some(v=>v.name===keep)) voiceSel.value = keep;
+  else { const g = vs.find(v=>/en-GB|en-JM|en-US/.test(v.lang)); if(g) voiceSel.value = g.name; }
+}
+if(synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+else { st.textContent = 'Read-aloud is not supported in this browser.'; ['#sPlay','#sPause','#sStop'].forEach(i=>$(i).disabled=true); }
+rateSel.onchange = () => store.set('rate', rateSel.value);
+voiceSel.onchange = () => store.set('voice', voiceSel.value);
+function chunks(text){
+  const parts = text.split(/(?<=[.!?;:])\s+/); const out=[]; let cur='';
+  parts.forEach(p => { if((cur+' '+p).length > 220 && cur){ out.push(cur); cur=p; } else cur = cur ? cur+' '+p : p; });
+  if(cur) out.push(cur); return out;
+}
+function speak(raw, label, onDone){
+  if(!synth) return;
+  stopSpeech(true);
+  say.queue = chunks(speechText(raw)); say.label = label || 'this section'; say.onDone = onDone || null; say.active = true; say.paused = false;
+  st.textContent = 'Reading: ' + say.label; $('#sPause').textContent = 'Pause';
+  next();
+}
+function next(){
+  if(!say.active) return;
+  if(!say.queue.length){ say.active=false; st.textContent='Finished: '+say.label; const f=say.onDone; say.onDone=null; if(f) f(); return; }
+  const u = new SpeechSynthesisUtterance(say.queue.shift());
+  u.rate = parseFloat(rateSel.value)||1;
+  const v = synth.getVoices().find(v => v.name === voiceSel.value); if(v){ u.voice = v; u.lang = v.lang; }
+  u.onend = next; u.onerror = e => { if(e.error!=='interrupted' && e.error!=='canceled') next(); };
+  synth.speak(u);
+}
+function stopSpeech(quiet){
+  if(!synth) return;
+  say.active=false; say.queue=[]; say.onDone=null; say.paused=false; synth.cancel();
+  if(!quiet){ st.textContent='Stopped.'; deckAuto=false; const b=$('#autoBtn'); if(b) b.textContent='Narrate deck'; }
+}
+$('#sPause').onclick = () => {
+  if(!synth || !say.active) return;
+  if(say.paused){ synth.resume(); say.paused=false; $('#sPause').textContent='Pause'; st.textContent='Reading: '+say.label; }
+  else { synth.pause(); say.paused=true; $('#sPause').textContent='Resume'; st.textContent='Paused: '+say.label; }
+};
+$('#sStop').onclick = () => stopSpeech(false);
+$('#sPlay').onclick = () => { const r = currentReadable(); if(r) speak(r.text, r.label); };
+const listenBtn = (label) => `<button data-say="${label}" type="button">Listen</button>`;
+
+/* ---------- utilities ---------- */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function seeded(n){ let x = Math.sin(n*9301+49297)*233280; return x - Math.floor(x); }
+function shuffleIdx(len, seed){ const a=[...Array(len).keys()]; for(let i=len-1;i>0;i--){ const j=Math.floor(seeded(seed*31+i)*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+let readables = {}; // key -> {text,label}
+function reg(key, text, label){ readables[key] = {text, label}; return key; }
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]'); if(!b) return;
+  const r = readables[b.dataset.say]; if(r) speak(r.text, r.label);
+});
+
+/* ---------- views ---------- */
+const VIEWS = ['slides','guides','cards','cheat','practice','paper'];
+let view = 'slides', readMain = null;
+function currentReadable(){ return readMain ? readMain() : null; }
+
+/* Slides */
+const SLIDES = [
+  ...INTRO_SLIDES.map(s => ({...s, k:'Exam strategy'})),
+  ...TOPICS.flatMap(t => t.slides.map(s => ({...s, k:`Topic ${t.n} · ${t.title} · ${t.lec}`}))),
+  ...END_SLIDES.map(s => ({...s, k:'Wrap-up'}))
+];
+let slideIx = store.get('slide',0), deckAuto = false;
+const slideText = s => s.t + '. ' + s.b.join('. ');
+function renderSlides(){
+  app.innerHTML = `<div class="vh"><h2>Teaching slides</h2><span class="muted">${SLIDES.length} slides · arrow keys to move</span></div>
+  <div class="stage" id="stage" tabindex="0" aria-label="Slide deck">${SLIDES.map((s,i)=>`<section class="slide" aria-label="Slide ${i+1}"><div class="k">${esc(s.k)}</div><h3>${s.t}</h3><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pg">${i+1} / ${SLIDES.length}</div></section>`).join('')}</div>
+  <div class="ctrl"><div class="row"><button id="prev" type="button">Previous</button><button id="nxt" type="button">Next</button><span class="muted" id="cnt"></span></div>
+  <div class="row"><button id="readSlide" type="button">Read this slide</button><button id="autoBtn" type="button" class="pri">Narrate deck</button></div></div>`;
+  const stage = $('#stage');
+  const go = (i, smooth=true) => { slideIx = Math.max(0, Math.min(SLIDES.length-1, i)); store.set('slide', slideIx); stage.children[slideIx].scrollIntoView({behavior: smooth?'smooth':'auto', block:'nearest', inline:'start'}); $('#cnt').textContent = `${slideIx+1} of ${SLIDES.length}`; };
+  let t; stage.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const i = Math.round(stage.scrollLeft / (stage.clientWidth+16)); if(i!==slideIx){ slideIx=i; store.set('slide',i); $('#cnt').textContent = `${i+1} of ${SLIDES.length}`; } }, 120); });
+  $('#prev').onclick = () => go(slideIx-1); $('#nxt').onclick = () => go(slideIx+1);
+  $('#readSlide').onclick = () => speak(slideText(SLIDES[slideIx]), 'slide '+(slideIx+1));
+  const auto = () => { if(!deckAuto) return; go(slideIx); speak(slideText(SLIDES[slideIx]), 'slide '+(slideIx+1)+' (deck narration)', () => { if(deckAuto && slideIx < SLIDES.length-1){ go(slideIx+1); setTimeout(auto, 600); } else { deckAuto=false; $('#autoBtn').textContent='Narrate deck'; } }); };
+  $('#autoBtn').onclick = () => { if(deckAuto){ stopSpeech(false); } else { deckAuto=true; $('#autoBtn').textContent='Stop narration'; auto(); } };
+  readMain = () => ({text: slideText(SLIDES[slideIx]), label:'slide '+(slideIx+1)});
+  tex(app);
+  requestAnimationFrame(() => go(slideIx, false));
+}
+
+/* Topic guides */
+let gTopic = store.get('topic','t1');
+function renderGuides(){
+  const t = topicById(gTopic) || TOPICS[0];
+  const secs = t.guide.split('<h4>').filter(x=>x.trim());
+  readables = {};
+  app.innerHTML = `<div class="vh"><h2>Topic guides</h2><span class="muted">First principles, worked examples, traps and write-down marks</span></div>
+  <div class="chips" role="group" aria-label="Topics">${TOPICS.map(x=>`<button type="button" data-t="${x.id}" aria-pressed="${x.id===t.id}">${x.n}. ${esc(x.title)}</button>`).join('')}</div>
+  <article class="guide"><div class="row" style="justify-content:space-between"><h3 class="sg" style="font-size:28px;margin:6px 0">${t.n}. ${esc(t.title)}</h3><span class="row"><span class="tag">${t.lec}</span><span class="tag">${STATUS[t.id]||'Learning'}</span></span></div>
+  ${secs.map((sec,i)=>{ const title = sec.split('</h4>')[0]; const body = sec.split('</h4>').slice(1).join('</h4>'); const k = reg('g'+i, title+'. '+body, title); return `<section><h4><span>${title}</span>${listenBtn(k)}</h4>${body}</section>`; }).join('')}
+  <div class="gnav"><button type="button" id="gp" ${t.n===1?'disabled':''}>Previous topic</button><button type="button" id="gn" ${t.n===TOPICS.length?'disabled':''}>Next topic</button></div></article>`;
+  app.querySelectorAll('.chips button').forEach(b => b.onclick = () => { gTopic=b.dataset.t; store.set('topic',gTopic); renderGuides(); });
+  $('#gp').onclick = () => { gTopic = TOPICS[t.n-2].id; store.set('topic',gTopic); renderGuides(); window.scrollTo(0,0); };
+  $('#gn').onclick = () => { gTopic = TOPICS[t.n].id; store.set('topic',gTopic); renderGuides(); window.scrollTo(0,0); };
+  readMain = () => ({text: t.title+'. '+t.guide, label:'guide: '+t.title});
+  tex(app);
+}
+
+/* Flashcards */
+let cTopic = 'all', cIx = 0, cOrder = null;
+const known = new Set(store.get('known', []));
+function deck(){ const list=[]; TOPICS.forEach(t => { if(cTopic==='all'||cTopic===t.id) t.cards.forEach((c,i)=>list.push({id:t.id+'-'+i, f:c[0], b:c[1], t})); }); return list; }
+function renderCards(){
+  let d = deck(); if(cOrder && cOrder.length===d.length) d = cOrder.map(i=>d[i]); else cOrder=null;
+  if(cIx >= d.length) cIx = 0;
+  const c = d[cIx], all = TOPICS.reduce((n,t)=>n+t.cards.length,0);
+  app.innerHTML = `<div class="vh"><h2>Flashcards</h2><span class="muted">${known.size} of ${all} marked known</span></div>
+  <div class="chips" role="group" aria-label="Card topics"><button type="button" data-t="all" aria-pressed="${cTopic==='all'}">All topics</button>${TOPICS.map(x=>`<button type="button" data-t="${x.id}" aria-pressed="${x.id===cTopic}">${x.n}. ${esc(x.title)}</button>`).join('')}</div>
+  <div class="bar" style="margin-bottom:16px"><i style="width:${(known.size/all*100).toFixed(1)}%"></i></div>
+  <div class="fc" id="fc"><div class="inner" role="button" tabindex="0" aria-label="Flip card"><div class="face front"><span class="lab">Topic ${c.t.n} · question · tap to flip</span><div>${c.f}</div></div><div class="face back"><span class="lab">Answer ${known.has(c.id)?'· known':''}</span><div>${c.b}</div></div></div></div>
+  <div class="ctrl" style="max-width:720px;margin-inline:auto"><div class="row"><button type="button" id="cp">Previous</button><button type="button" id="cn">Next</button><span class="muted">${cIx+1} / ${d.length}</span></div>
+  <div class="row"><button type="button" id="cs">Shuffle</button><button type="button" id="ca">Still learning</button><button type="button" id="ck" class="pri">Got it</button><button type="button" id="cl">Listen</button></div></div>`;
+  const fc = $('#fc'), inner = fc.querySelector('.inner');
+  const flip = () => fc.classList.toggle('f');
+  inner.onclick = flip; inner.onkeydown = e => { if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(); } };
+  app.querySelectorAll('.chips button').forEach(b => b.onclick = () => { cTopic=b.dataset.t; cIx=0; cOrder=null; renderCards(); });
+  const mv = k => { cIx = (cIx + k + d.length) % d.length; renderCards(); };
+  $('#cp').onclick = () => mv(-1); $('#cn').onclick = () => mv(1);
+  $('#cs').onclick = () => { cOrder = shuffleIdx(d.length, Date.now()%1000); cIx=0; renderCards(); };
+  $('#ck').onclick = () => { known.add(c.id); store.set('known',[...known]); mv(1); };
+  $('#ca').onclick = () => { known.delete(c.id); store.set('known',[...known]); mv(1); };
+  $('#cl').onclick = () => speak('Question. '+c.f+'. Answer. '+c.b, 'flashcard '+(cIx+1));
+  readMain = () => ({text:'Question. '+c.f+'. Answer. '+c.b, label:'flashcard '+(cIx+1)});
+  tex(app);
+}
+
+/* Cheat sheet */
+function renderCheat(){
+  readables = {};
+  app.innerHTML = `<div class="vh"><h2>Cheat sheet & formula sheet</h2><span class="muted">Closed book: this is what to have memorised</span></div>
+  <div class="cheat">${CHEAT.map((g,i)=>{ const k = reg('c'+i, g.h+'. '+g.r.map(r=>r[0]+': '+r[1]).join('. '), g.h); return `<article><h3><span>${g.h}</span>${listenBtn(k)}</h3><table><tbody>${g.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></article>`; }).join('')}
+  <article><h3><span>Common pitfalls</span>${listenBtn(reg('pit','Common pitfalls. '+PITFALLS.join('. '),'pitfalls'))}</h3><table><tbody>${PITFALLS.map((p,i)=>`<tr><td>${i+1}</td><td>${p}</td></tr>`).join('')}</tbody></table></article></div>`;
+  readMain = () => ({text: CHEAT.map(g=>g.h+'. '+g.r.map(r=>r[0]+': '+r[1]).join('. ')).join('. ')+'. Common pitfalls. '+PITFALLS.join('. '), label:'cheat sheet'});
+  tex(app);
+}
+
+/* Practice */
+let pMode = 'mcq', pTopic = 'all';
+const answers = {};
+function renderPractice(){
+  readables = {};
+  const chips = `<div class="chips" role="group" aria-label="Practice topics"><button type="button" data-t="all" aria-pressed="${pTopic==='all'}">Mixed (all topics)</button>${TOPICS.map(x=>`<button type="button" data-t="${x.id}" aria-pressed="${x.id===pTopic}">${x.n}. ${esc(x.title)}</button>`).join('')}</div>`;
+  let body = '';
+  if(pMode==='mcq'){
+    const qs = MCQ.map((q,i)=>({...q,i})).filter(q => pTopic==='all' || q.t===pTopic);
+    const done = qs.filter(q=>answers[q.i]!=null), right = done.filter(q=>answers[q.i]===q.a).length;
+    const best = store.get('best',null);
+    body = `<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="sg" style="font-size:20px">Score: ${right} / ${done.length} answered (${qs.length} questions)</span><span class="row">${best?`<span class="muted">Best full run: ${best}/${MCQ.length}</span>`:''}<button type="button" id="reset">Reset answers</button></span></div>
+    ${qs.map((q,n)=>{ const ord = shuffleIdx(q.o.length, q.i+1), ans = answers[q.i]; const k = reg('m'+q.i, q.q+'. Options: '+ord.map((o,j)=>String.fromCharCode(65+j)+': '+q.o[o]).join('. ')+(ans!=null?'. Answer: '+q.o[q.a]+'. '+q.e:''), 'question '+(n+1));
+      return `<div class="q"><div class="h"><span class="row"><span class="tag">${topicById(q.t).n}. ${esc(topicById(q.t).title)}</span>${q.src?`<span class="tag q">Past paper · ${q.src}</span>`:''}</span>${listenBtn(k)}</div><div><b>${n+1}.</b> ${q.q}</div>
+      <div class="opts">${ord.map((o,j)=>`<button type="button" data-q="${q.i}" data-o="${o}" class="${ans!=null?(o===q.a?'ok':(o===ans?'no':'')):''}" ${ans!=null?'disabled':''}><b>${String.fromCharCode(65+j)}</b><span>${q.o[o]}</span></button>`).join('')}</div>
+      ${ans!=null?`<div class="fb"><b style="color:${ans===q.a?'var(--ok)':'var(--bad)'}">${ans===q.a?'Correct.':'Not quite.'}</b> ${q.e}</div>`:''}</div>`; }).join('')}`;
+  } else {
+    const ps = PROBLEMS.map((p,i)=>({...p,i})).filter(p => pTopic==='all' || p.t===pTopic);
+    body = ps.map((p,n)=>{ const k = reg('p'+p.i, 'Problem. '+p.q+'. Solution. '+p.s.join('. '), 'problem '+(n+1)); return `<div class="q"><div class="h"><span class="row"><span class="tag">${topicById(p.t).n}. ${esc(topicById(p.t).title)}</span>${p.src?`<span class="tag q">Past paper · ${p.src}</span>`:''}</span>${listenBtn(k)}</div><div><b>Problem ${n+1}.</b> ${p.q}</div>
+    <ol class="steps" id="ps${p.i}"></ol><div class="row" style="margin-top:10px"><button type="button" data-step="${p.i}">Reveal next step</button><button type="button" data-all="${p.i}">Show full solution</button></div></div>`; }).join('');
+  }
+  app.innerHTML = `<div class="vh"><h2>Practice tests</h2><span class="muted">Every question has a full explanation</span></div>
+  <div class="sub"><button type="button" data-m="mcq" aria-pressed="${pMode==='mcq'}">Multiple choice (${MCQ.length})</button><button type="button" data-m="work" aria-pressed="${pMode==='work'}">Working-out problems (${PROBLEMS.length})</button></div>${chips}${body}`;
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { pMode=b.dataset.m; renderPractice(); });
+  app.querySelectorAll('.chips button').forEach(b => b.onclick = () => { pTopic=b.dataset.t; renderPractice(); });
+  app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const y=window.scrollY; answers[b.dataset.q]=+b.dataset.o;
+    if(Object.keys(answers).length===MCQ.length){ const sc=MCQ.filter((q,i)=>answers[i]===q.a).length; if(sc>(store.get('best',0)||0)) store.set('best',sc); }
+    renderPractice(); window.scrollTo(0,y); });
+  const r = $('#reset'); if(r) r.onclick = () => { Object.keys(answers).forEach(k=>delete answers[k]); renderPractice(); };
+  const shown = {};
+  const showStep = (i, all) => { const p = PROBLEMS[i], ol = $('#ps'+i); shown[i] = all ? p.s.length : Math.min((shown[i]||0)+1, p.s.length); ol.innerHTML = p.s.slice(0,shown[i]).map(s=>`<li>${s}</li>`).join(''); tex(ol); };
+  app.querySelectorAll('[data-step]').forEach(b => b.onclick = () => showStep(+b.dataset.step,false));
+  app.querySelectorAll('[data-all]').forEach(b => b.onclick = () => showStep(+b.dataset.all,true));
+  readMain = () => { const k = Object.keys(readables)[0]; return k ? readables[k] : null; };
+  tex(app);
+}
+
+/* Past paper */
+let tLeft = store.get('tleft', 7200), tRun = null, paperSel = store.get('paper','pp1');
+const fmt = s => [Math.floor(s/3600), Math.floor(s%3600/60), s%60].map((v,i)=>i?String(v).padStart(2,'0'):v).join(':');
+function renderPaper(){
+  readables = {};
+  const isReal = paperSel==='pp1', DATA = isReal ? PP1 : PAPER;
+  const total = DATA.reduce((n,q)=>n+q.parts.reduce((m,p)=>m+p.m,0),0), quick = DATA.reduce((n,q)=>n+q.parts.filter(p=>p.quick).reduce((m,p)=>m+p.m,0),0);
+  const note = isReal
+    ? `<p class="note"><b>Past Paper #1: ENGM1180, Thursday 19 December 2024</b> (UWI Mona, 2 hours, 3 questions, ${total} marks). This is the most recent December final in your pack. Every part is solved from first principles. Green "write-down" parts carry ${quick} marks. One part (Q3(iii), Cayley–Hamilton) is Lecture 22 material, which is not examinable for you; it's flagged, and only the tested part, $A^{-1}$, is solved.</p>
+       <details class="note"><summary><b>Other papers used in Practice tests</b> (July 2025, Dec 2023, July 2023, Dec 2022)</summary><p>Their in-syllabus questions are in Practice tests, marked "Past paper". Left out because they are excluded or not in your lectures:</p><ul>${PP_SKIPPED.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`
+    : `<p class="note"><b>Mock Paper.</b> A full paper written in your exam's format (Questions 1–3, Parts A, B and C) from your lecture content. Marks are a suggested split (${total} total); the green "write-down" parts (${quick} marks) mirror your lecturer's tip about no-working questions.</p>`;
+  app.innerHTML = `<div class="vh"><h2>Past paper walkthrough</h2><div class="row"><span class="timer" id="tm">${fmt(tLeft)}</span><button type="button" id="tgo">${tRun?'Pause timer':'Start 2-hour timer'}</button><button type="button" id="trs">Reset</button></div></div>
+  <div class="sub" role="group" aria-label="Choose paper"><button type="button" data-pp="pp1" aria-pressed="${isReal}">Past Paper #1 · Dec 2024</button><button type="button" data-pp="mock" aria-pressed="${!isReal}">Mock paper</button></div>
+  ${note}
+  ${DATA.map((Q,qi)=>`<section class="pq"><h3>${Q.q}<small>${Q.theme}</small></h3>${Q.parts.map((P,pi)=>{ const id=qi+'-'+pi; const k = reg('pp'+id, Q.q+', Part '+P.p+'. '+P.q+'. Solution. '+P.s.join('. '), Q.q+' Part '+P.p);
+   return `<div class="part"><div class="ph"><b>Part ${P.p}</b><span class="tag">${P.m} mark${P.m>1?'s':''}</span>${P.quick?'<span class="tag q">Write-down answers</span>':''}${P.flag?'<span class="tag" style="color:var(--warn)">Lecture 22: not examinable</span>':''}<span style="margin-left:auto">${listenBtn(k)}</span></div><div>${P.q}</div><ol class="steps" id="pp${id}"></ol><div class="row" style="margin-top:10px"><button type="button" data-ps="${id}">Reveal next step</button><button type="button" data-pa="${id}">Show full solution</button></div></div>`; }).join('')}</section>`).join('')}
+  <div class="row"><button type="button" id="showAll">Show every solution on this paper</button></div>`;
+  const shown = {};
+  const step = (id, all) => { const [qi,pi]=id.split('-').map(Number), P = DATA[qi].parts[pi], ol = $('#pp'+id); shown[id] = all ? P.s.length : Math.min((shown[id]||0)+1, P.s.length); ol.innerHTML = P.s.slice(0,shown[id]).map(s=>`<li>${s}</li>`).join(''); tex(ol); };
+  app.querySelectorAll('[data-ps]').forEach(b => b.onclick = () => step(b.dataset.ps,false));
+  app.querySelectorAll('[data-pa]').forEach(b => b.onclick = () => step(b.dataset.pa,true));
+  $('#showAll').onclick = () => app.querySelectorAll('[data-pa]').forEach(b => step(b.dataset.pa,true));
+  app.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => { paperSel=b.dataset.pp; store.set('paper',paperSel); renderPaper(); });
+  const tick = () => { tLeft = Math.max(0,tLeft-1); store.set('tleft',tLeft); const el=$('#tm'); if(el) el.textContent=fmt(tLeft); if(!tLeft){ clearInterval(tRun); tRun=null; } };
+  $('#tgo').onclick = () => { if(tRun){ clearInterval(tRun); tRun=null; } else tRun = setInterval(tick,1000); $('#tgo').textContent = tRun?'Pause timer':'Start 2-hour timer'; };
+  $('#trs').onclick = () => { clearInterval(tRun); tRun=null; tLeft=7200; store.set('tleft',tLeft); renderPaper(); };
+  readMain = () => readables['pp0-0'];
+  tex(app);
+}
+
+const RENDER = {slides:renderSlides, guides:renderGuides, cards:renderCards, cheat:renderCheat, practice:renderPractice, paper:renderPaper};
+function route(){
+  const h = location.hash.slice(1);
+  view = VIEWS.includes(h) ? h : 'slides';
+  document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href')==='#'+view ? 'page' : 'false'));
+  if(deckAuto && view!=='slides') stopSpeech(false);
+  readMain = null; RENDER[view]();
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0,0); });
+document.addEventListener('keydown', e => {
+  if(view!=='slides' || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); $('#nxt')?.click(); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); $('#prev')?.click(); }
+});
+route();
+}
+
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="window.texReady&&window.texReady()"></script>
+</body>
+</html>
